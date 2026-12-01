@@ -2,7 +2,7 @@
 name: sol-loop
 description: Use when the user says "sol loop".
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # sol-loop
@@ -16,11 +16,11 @@ of scope creep and don't be scared to push back.
 
 ## Budget
 
-- Default: 3 rounds total. Round 1 is full. Later rounds check only changed code
-  and open findings.
-- Extend to 5 only for security, permissions, auth, data loss, or
-  state/concurrency, while a blocker or should stays open with evidence. Or when
-  the user asks.
+- Follow the caller’s review budget, including any authorized targeted rechecks.
+  By default, use 3 rounds. Extend to 5 only while an evidenced blocker or
+  should stays open in security, permissions, auth, data loss, or
+  state/concurrency.
+- Round 1 is full. Later rounds check only changed code and open findings.
 - Stop early if a round returns only nits. Declined nits and comment, doc, or
   format-only fixes need no new round.
 - One reviewer only. Sol must not start subagents or reviewers.

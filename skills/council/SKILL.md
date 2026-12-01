@@ -4,7 +4,7 @@ description:
   Use when the user says 'council' to request three delegates from different
   providers for help with their task.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Council
@@ -15,10 +15,9 @@ the task's scope and existing authority.
 
 ## Prepare the work
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation and
-explore new ideas, skip fixes to code being replaced.
+For a baseline or read-only audit, give council the requested revision first.
+For an implementation review, finish the requested preparation and run relevant
+checks before handing the changes to council.
 
 ## Select three providers
 
