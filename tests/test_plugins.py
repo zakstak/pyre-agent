@@ -362,16 +362,10 @@ class NativeAntigravityPluginTests(unittest.TestCase):
         )
         self.assertEqual(report["manifest"], ".antigravity-plugin/plugin.json")
         self.assertEqual(report["name"], manifest["name"])
+        # agy releases add component types; core must ship only skills.
         self.assertEqual(
-            report["components"],
-            {
-                "agents": 0,
-                "hooks": 0,
-                "mcpServers": 0,
-                "rules": 0,
-                "sidecars": 0,
-                "skills": len(shared),
-            },
+            {name: count for name, count in report["components"].items() if count},
+            {"skills": len(shared)},
         )
         unexpected_findings = [
             finding

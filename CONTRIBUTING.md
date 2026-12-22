@@ -4,6 +4,12 @@ Read [repository instructions](AGENTS.md) before changing core or an optional
 plugin. Reusable engineering behavior belongs in core; personal context and
 installation defaults belong in separately maintained extras.
 
+General engineering skills go in `skills/`, host-specific reusable skills in
+`host-skills/`, and shared tooling in `packages/` or `tests/`. Extras follow the
+same naming, version, shape, package, and license rules. Install them alongside
+core instead of forking it. An extras repository that copies the checkers in
+`tests/` records their source revision and provides a refresh command.
+
 ## Set up checks
 
 The checks need Python 3.10 or newer. The review-canvas package needs Node 26
