@@ -1,23 +1,19 @@
 ---
+disable-model-invocation: true
 name: deliver-yolo-pr
 description:
-  Use when the user requests unattended delivery of a supplied plan through
-  implementation, a ready-for-review GitHub PR, local and Codex reviews, and
-  automatic merge when every merge-risk axis is low.
+  "Invoke only by name. Deliver a plan unattended through a GitHub PR, Codex
+  review, and low-risk merge."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Deliver and merge a low-risk PR
 
-Take the supplied plan to completion. Assume the sender will not monitor this
-thread after initial clarification. Make routine decisions, fix verified
-defects, and merge when the evidence meets the rules below. Do not ask for a
-final merge confirmation already granted by the workflow invocation.
-
-Apply the [technical-writing guide](../technical-writing/SKILL.md), including
-its linked unslop guidance, to docs, commit messages, PR text, review replies,
-and handoffs. Preserve repository-specific formats and templates.
+Run only when the user asks for this skill by name. After initial clarification,
+assume the sender will be away. Make routine decisions, fix verified defects,
+and merge when the evidence meets the rules below. Do not ask for a final merge
+confirmation already granted by the workflow invocation.
 
 The user's request to run this workflow authorizes scoped implementation,
 checks, commits, task-branch pushes, a ready-for-review PR, Codex review

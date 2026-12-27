@@ -25,6 +25,15 @@ class SkillPackageTests(unittest.TestCase):
     def test_source_package_is_complete(self):
         self.assertEqual(package_errors(ROOT), [])
 
+    def test_unattended_delivery_is_opt_in_and_stands_alone(self):
+        skill = self.root / "skills/deliver-yolo-pr"
+        shutil.copytree(ROOT / "skills/deliver-yolo-pr", skill)
+        self.assertEqual(package_errors(self.root), [])
+        frontmatter = (skill / "SKILL.md").read_text().split("---", 2)[1]
+        self.assertIn("disable-model-invocation: true", frontmatter.splitlines())
+        policy = (skill / "agents/openai.yaml").read_text()
+        self.assertIn("  allow_implicit_invocation: false", policy.splitlines())
+
     def test_reference_cycle_is_valid_but_missing_companion_is_rejected(self):
         self.write("skills/first/SKILL.md", "[second](../second/SKILL.md)")
         second = self.write("skills/second/SKILL.md", "[first](../first/SKILL.md)")

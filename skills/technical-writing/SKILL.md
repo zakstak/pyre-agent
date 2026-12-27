@@ -1,11 +1,10 @@
 ---
 name: technical-writing
 description:
-  "Use when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit
-  messages. Four layers: Diátaxis structure, Google developer style sentences,
-  STE instruction rules, Global English syntax."
+  "Use when writing or reviewing documentation, RFCs, or READMEs.
+  Skip routine commit messages and pull request text."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Technical writing
@@ -175,10 +174,6 @@ during a narrow edit.
 - Apply the [unslop skill](../unslop/SKILL.md) to every doc this skill touches.
   That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging,
   formatting tells, and the word-choice rules cited above by number.
-- PR descriptions and commit messages are writing too. Every layer except
-  Diátaxis applies to them. A PR body is a briefing that a reviewer can read in
-  under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link
-  them.
 - Product UI strings are not documentation. Use your product's copy guidelines
   for those.
 - Use the snippet format's required indentation and the repository's established
