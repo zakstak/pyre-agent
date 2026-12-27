@@ -2,7 +2,7 @@
 name: leaving-pr-comments
 description: Use when leaving comments on GitHub.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Leaving PR Comments
@@ -12,7 +12,7 @@ note callout:
 
 ```md
 > [!NOTE]
-> 🤖 **<model> responding with direction from <user>**
+> **<model> responding with direction from <user>**
 
 Actual comment starts here.
 ```
@@ -29,9 +29,9 @@ authenticated GitHub account.
 Before posting, check the entire comment, including quoted text and attachments,
 for secrets and private details.
 
-Keep the attribution inside the note and the actual reply outside it. The
-context line must start with the robot emoji. Do not add a horizontal rule,
-Setext underline, heading, signature footer, or a second attribution.
+Keep the attribution inside the note and the actual reply outside it. Do not add
+a horizontal rule, Setext underline, heading, signature footer, or a second
+attribution.
 
 Apply this format to top-level PR comments, inline review comments, replies to
 bots or reviewers, and written explanations used before resolving or dismissing

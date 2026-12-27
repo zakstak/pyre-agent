@@ -1,11 +1,10 @@
 ---
 name: unslop
 description:
-  "Use when editing or reviewing prose for AI writing patterns, and whenever
-  technical-writing is active. Removes the patterns while preserving meaning and
-  intended tone."
+  "Use when asked to remove AI writing patterns from prose or when applying
+  technical-writing to documentation. Preserve meaning and tone."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Unslop
