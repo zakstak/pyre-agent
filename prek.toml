@@ -10,8 +10,8 @@ name = "format"
 entry = ".pragma-hooks/format.sh"
 language = "script"
 files = '\.(go|rs|ts|tsx|js|jsx|html|htm|yml|yaml|sh|md|toml|json|py)$'
-# Preserve protocol fixture bytes, the demo's unchanged approval target, and vendored upstream builds.
-exclude = '(^tests/fixtures/|^packages/session-resources/vendor/|(^|/)pnpm-lock\.yaml$|^packages/review-canvas/fixtures/python/feedback-v3\.json$|^docs/review-canvas-demo/unchanged\.md$)'
+# Preserve protocol fixture bytes and vendored upstream builds.
+exclude = '(^tests/fixtures/|^packages/session-resources/vendor/)'
 stages = ["pre-commit"]
 
 [[repos.hooks]]
@@ -20,6 +20,8 @@ name = "lint"
 entry = ".pragma-hooks/lint.sh"
 language = "script"
 files = '(\.(go|rs|ts|tsx|js|jsx|yml|yaml|sh|toml|py)$)|((^|/)([Dd]ockerfile(\.[^/]+)?|[^/]+\.[Dd]ockerfile)$)'
+# oxlint fails when every file it is given is ignored, as the vendored builds are.
+exclude = '^packages/session-resources/vendor/'
 stages = ["pre-commit"]
 
 [[repos.hooks]]
@@ -77,13 +79,3 @@ language = "system"
 pass_filenames = false
 always_run = true
 stages = ["pre-commit"]
-
-# Pragma discovers root manifests; this package lives below packages/.
-[[repos.hooks]]
-id = "review-canvas"
-name = "review canvas typecheck, build, and tests"
-entry = ".pragma-hooks/review-canvas.sh"
-language = "script"
-pass_filenames = false
-always_run = true
-stages = ["pre-push"]

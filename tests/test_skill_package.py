@@ -79,18 +79,6 @@ class SkillPackageTests(unittest.TestCase):
             )
         )
 
-    def test_build_only_companion_is_required(self):
-        self.write("skills/review-canvas/SKILL.md", "# Canvas")
-        self.assertEqual(
-            package_errors(self.root),
-            [
-                "skills/review-canvas/SKILL.md: missing build companion skills/internal-visual-style/SKILL.md"
-            ],
-        )
-        self.assertIn("`internal-visual-style`", graph_markdown(self.root))
-        self.write("skills/internal-visual-style/SKILL.md", "# Style")
-        self.assertEqual(package_errors(self.root), [])
-
     def test_readme_carries_the_generated_companion_graph(self):
         readme = (ROOT / "README.md").read_text()
         start = "<!-- companion-skills:start -->\n"
@@ -157,9 +145,6 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(
             package_errors(self.root), ["README.md: missing pstack copyright notice"]
         )
-        self.write("skills/review-canvas/SKILL.md", "# Canvas")
-        self.write("skills/internal-visual-style/SKILL.md", "# Style")
-        self.assertEqual(len(package_errors(self.root)), 2)
 
 
 if __name__ == "__main__":
