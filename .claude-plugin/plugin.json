@@ -1,6 +1,6 @@
 {
   "name": "pyre-agent",
-  "version": "4.19.0",
+  "version": "5.0.0",
   "description": "Reusable engineering skills for Codex, Claude Code, and Antigravity.",
   "author": {
     "name": "Zak"

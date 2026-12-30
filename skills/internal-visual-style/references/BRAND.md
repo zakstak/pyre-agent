@@ -211,9 +211,9 @@ browser CDN runtime or add a Tailwind v3 configuration. See the official
 
 Keep relative paths when you copy the assets. A compiler can leave the font URL
 relative to its output. Inspect the built CSS and serve the font at the resolved
-URL. Offline single-file artifacts, such as the PR review canvas, embed the
-tokens, components, and fonts directly. The CSS uses `light-dark()`,
-`color-mix()`, and container query units, so target current browsers.
+URL. Offline single-file artifacts embed the tokens, components, and fonts
+directly. The CSS uses `light-dark()`, `color-mix()`, and container query units,
+so target current browsers.
 
 ## Fonts
 

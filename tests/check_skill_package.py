@@ -26,12 +26,6 @@ PSTACK_SKILLS = {
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)")
 MIT_GRANT = "Permission is hereby granted, free of charge"
 MIT_CONDITION = "The above copyright notice and this permission notice"
-# Dependencies that are not Markdown links: (skill, companion, reason). The
-# review-canvas package build hashes and copies the style assets; see FOLDERS in
-# packages/review-canvas/src/cli/stamp.ts.
-BUILD_DEPENDENCIES = (
-    ("review-canvas", "internal-visual-style", "the package build reads its assets"),
-)
 
 
 def skill_entries(root):
@@ -69,12 +63,6 @@ def package_errors(root):
                     )
 
     names = {entry.parent.name for entry in entries}
-    for skill, companion, _reason in BUILD_DEPENDENCIES:
-        if skill in names and companion not in names:
-            errors.append(
-                f"skills/{skill}/SKILL.md: missing build companion "
-                f"skills/{companion}/SKILL.md"
-            )
 
     license_path = root / "LICENSE"
     license_text = license_path.read_text() if license_path.is_file() else ""
@@ -87,8 +75,6 @@ def package_errors(root):
         errors.append("README.md: missing redistribution credits")
     if names & PSTACK_SKILLS and "Copyright (c) 2026 Lauren Tan" not in credits:
         errors.append("README.md: missing pstack copyright notice")
-    if "review-canvas" in names and "Copyright (c) 2026 Cursor" not in credits:
-        errors.append("README.md: missing review canvas copyright notice")
     return errors
 
 
@@ -107,9 +93,6 @@ def companion_graph(root):
                         continue
                     if target.is_relative_to(other):
                         graph[name].append(companion)
-    for skill, companion, _reason in BUILD_DEPENDENCIES:
-        if skill in graph and companion not in graph[skill]:
-            graph[skill].append(companion)
     return graph
 
 
@@ -140,13 +123,7 @@ def graph_markdown(root):
         needs = companions(graph, skill)
         if not needs:
             continue
-        reasons = [
-            reason
-            for dependent, companion, reason in BUILD_DEPENDENCIES
-            if dependent == skill and companion in needs
-        ]
-        note = f" ({'; '.join(reasons)})" if reasons else ""
-        lines.append(f"- `{skill}` needs {listed(needs)}{note}.")
+        lines.append(f"- `{skill}` needs {listed(needs)}.")
     return "\n".join(lines) + "\n"
 
 

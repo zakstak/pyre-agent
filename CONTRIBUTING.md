@@ -12,14 +12,12 @@ core instead of forking it. An extras repository that copies the checkers in
 
 ## Set up checks
 
-The checks need Python 3.10 or newer. The review-canvas package needs Node 26
-and the pnpm version pinned in its `package.json`.
+The checks need Python 3.10 or newer.
 
 Install [Pragma](https://github.com/zakstak/pragma) once per clone for
 formatting, lint, generated-artifact rejection, secret scanning, skill versions,
-and skill shape checks. Pre-push hooks run the Python suite and review-canvas
-typecheck, build, tests, and TypeScript documentation examples, and capture
-Pragma's ts-rust shadow receipts.
+and skill shape checks. Pre-push hooks run the Python suite and capture Pragma's
+ts-rust shadow receipts.
 
 If this clone uses `core.hooksPath=.githooks`, unset that local setting before
 installing Pragma:
@@ -28,12 +26,11 @@ installing Pragma:
 git config --local --unset core.hooksPath
 ```
 
-Then install Pragma and the package dependencies:
+Then install Pragma:
 
 ```sh
 git clone https://github.com/zakstak/pragma.git "$HOME/.pragma"
 "$HOME/.pragma/install.sh" --agent "$PWD"
-pnpm --dir packages/review-canvas install --frozen-lockfile
 ```
 
 The standalone `.githooks/pre-commit` runs only the staged skill-version guard.
@@ -41,12 +38,11 @@ It replaces Pragma's hooks when selected through `core.hooksPath`; the two hook
 setups do not run together.
 
 Pragma uses `prek.toml` for the full hook set. Regeneration replaces that file;
-retain the repository's skill-version, skill-shape, and nested review-canvas
-hooks, plus the custom `.pragma-hooks/test.sh` wrapper that clears inherited Git
-variables before the Python fixture tests. Preserve the formatting exclusions
-for protocol and demo fixtures, whose original bytes matter, and
-`pnpm-lock.yaml`, which pnpm owns. YAML lint follows Prettier's flow style and
-GitHub Actions' `on` key.
+retain the repository's skill-version and skill-shape hooks, plus the custom
+`.pragma-hooks/test.sh` wrapper that clears inherited Git variables before the
+Python fixture tests. Preserve the formatting exclusions for protocol fixtures
+and vendored builds, whose original bytes matter. YAML lint follows Prettier's
+flow style and GitHub Actions' `on` key.
 
 ## Run checks
 
@@ -67,10 +63,16 @@ count before treating a passing suite as installation verification. Follow
 native binary selection. Those profiles isolate host configuration, but are not
 an operating-system sandbox.
 
-For review-canvas changes, also run the package's
-[checks](packages/review-canvas/README.md#check). Pull requests run the skill
-and package checks in GitHub Actions; review-canvas changes also run the server,
-browser, and packed-distribution tests on Linux and macOS.
+For `typescript-best-practices` changes, also check that its examples compile.
+This installs TypeScript in a temporary folder:
+
+```sh
+ts="$(mktemp -d)"
+npm install --prefix "$ts" typescript@5.9.3
+node tests/check_typescript_examples.cjs "$ts/node_modules/typescript/lib/tsc.js"
+```
+
+Pull requests run the skill and package checks in GitHub Actions.
 
 ## Skill versions
 

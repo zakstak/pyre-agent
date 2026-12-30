@@ -1,9 +1,0 @@
-allowBuilds:
-  # Its postinstall only shortens the launcher; the plain launcher works without running it.
-  tsc-rs: false
-packageExtensions:
-  # Used only by its Redis module, which this package never loads.
-  "@effect/platform-node":
-    peerDependenciesMeta:
-      redis:
-        optional: true
