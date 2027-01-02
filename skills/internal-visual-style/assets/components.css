@@ -42,25 +42,14 @@ h3 + * { margin-block-start: var(--space-2); }
 .toc a:hover { color: var(--text-heading); }
 .toc a:focus-visible { outline-offset: -2px; }
 .toc [aria-current] { color: var(--text-heading); border-color: var(--accent); }
-.toc .mark { inline-size: 0.875rem; block-size: 0.875rem; margin-inline-start: 0.375rem; vertical-align: -2px; }
+.toc a.warning { color: var(--status-warning); }
+.toc a.danger { color: var(--status-danger); }
 
-/* A small mark carries the meaning. Give it role="img" and an aria-label, and leave the sentence grey. */
-.mark {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E");
-  display: inline-block; flex: none; inline-size: 1rem; block-size: 1rem; color: var(--text-faint); background: currentColor; mask: var(--shape) center / contain no-repeat; print-color-adjust: exact;
-}
-.mark.success {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E");
-  color: var(--status-success);
-}
-.mark.warning {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M8 2.5v6.8M8 12.4v1'/%3E%3C/svg%3E");
-  color: var(--status-warning);
-}
-.mark.danger {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4'/%3E%3C/svg%3E");
-  color: var(--status-danger);
-}
+/* A status is one colored word, never a symbol. The sentence beside it stays grey. */
+.status { font-size: var(--size-small); font-weight: 600; color: var(--text-secondary); }
+.status.success { color: var(--status-success); }
+.status.warning { color: var(--status-warning); }
+.status.danger { color: var(--status-danger); }
 
 /* Lists */
 ul { padding: 0; list-style: none; }
@@ -69,10 +58,9 @@ main ul > li { padding-inline-start: 1.375rem; }
 main ul > li + li { margin-block-start: 0.625rem; }
 main ul > li::before { content: ""; position: absolute; inset: 0.72em auto auto 4px; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--text-faint); }
 p + ul, p + ol, p + form { margin-block-start: 1.25rem; }
-main ul.checks > li { display: flex; gap: var(--space-3); padding: 0; }
+main ul.checks > li { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding: 0; }
 main ul.checks > li + li { margin-block-start: 0.875rem; }
 main ul.checks > li::before { content: none; }
-.checks .mark { margin-block-start: 0.38em; }
 
 /* Steps: only when the order matters. */
 .steps { padding: 0; list-style: none; counter-reset: step; }

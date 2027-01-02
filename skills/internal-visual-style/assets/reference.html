@@ -38,20 +38,14 @@
               <a href="#headings">A heading says what the section found</a>
             </li>
             <li>
-              <a href="#color">Color goes on the mark, not the sentence</a>
+              <a href="#color">Color goes on one word, not the sentence</a>
             </li>
             <li><a href="#code">Code lines up with the text above it</a></li>
             <li><a href="#diffs">Each diff row has one line number</a></li>
             <li>
-              <a href="#scroll"
-                >Long code still scrolls sideways on a
-                <span style="white-space: nowrap"
-                  >phone<span
-                    class="mark warning"
-                    role="img"
-                    aria-label="Needs care"
-                  ></span></span
-              ></a>
+              <a class="warning" href="#scroll"
+                >Long code still scrolls sideways on a phone</a
+              >
             </li>
             <li>
               <a href="#tables">Tables keep only the lines between rows</a>
@@ -115,31 +109,29 @@
         </section>
 
         <section id="color">
-          <h2>Color goes on the mark, not the sentence</h2>
+          <h2>Color goes on one word, not the sentence</h2>
           <p>
             Most pages need two or three colored things in total. The rest is
-            grey, so the one that needs attention is easy to find.
+            grey, so the one that needs attention is easy to find. A status is a
+            word. Symbols like crosses, checkmarks and exclamation points aren’t
+            used.
           </p>
           <ul class="checks">
             <li>
-              <span class="mark success" role="img" aria-label="Good"></span>
-              <div>Blue means it works, or it was added.</div>
+              <span class="status success">Works</span>
+              <div>Blue, also for anything added.</div>
             </li>
             <li>
-              <span class="mark danger" role="img" aria-label="Failed"></span>
-              <div>Pink-red means it failed, or it was removed.</div>
+              <span class="status danger">Failed</span>
+              <div>Pink-red, also for anything removed.</div>
             </li>
             <li>
-              <span
-                class="mark warning"
-                role="img"
-                aria-label="Needs care"
-              ></span>
-              <div>Amber means it works but something about it needs care.</div>
+              <span class="status warning">Needs care</span>
+              <div>Amber, when it works but has a catch.</div>
             </li>
             <li>
-              <span class="mark" role="img" aria-label="Not checked"></span>
-              <div>Grey means nobody checked, or it doesn’t matter here.</div>
+              <span class="status">Not checked</span>
+              <div>Grey, because there’s nothing to report.</div>
             </li>
           </ul>
           <aside class="note">
@@ -315,8 +307,8 @@
               sense in grey.
             </li>
             <li>
-              <b>Mark the one or two things that went wrong</b>If you’ve marked
-              five, the page needs fewer words, not more marks.
+              <b>Color the one or two things that went wrong</b>If you’ve
+              colored five, the page needs fewer words, not more color.
             </li>
             <li>
               <b>Look at it on a wide screen and on a phone</b>A passing check

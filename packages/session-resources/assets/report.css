@@ -17,9 +17,9 @@ h2 { margin-block-end: var(--space-3); }
 .n, td, .figs dd, .meter b { font-family: var(--font-technical); font-variant-numeric: tabular-nums; }
 .meta { display: block; }
 .page > header + section { margin-block-start: var(--space-7); }
-.st::before { content: var(--g, "●"); margin-inline-end: 0.35em; color: var(--c, var(--text-secondary)); }
-.st.run { --c: var(--sr-s1); } .st.ok { --g: "✓"; --c: var(--status-success); }
-.st.stop { --g: "■"; --c: var(--status-warning); } .st.off { --g: "✕"; }
+.st.run { color: var(--sr-s1); }
+.st.stop { color: var(--status-warning); }
+.st.off { color: var(--text-secondary); }
 
 /* Headline figures: type on the page, no tiles. */
 .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-4) var(--space-6); margin-block-start: var(--space-5); }

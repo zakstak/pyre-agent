@@ -67,12 +67,13 @@ space.
 | `--status-danger`  | Pink-red: it failed, or it was removed                    |
 | `--status-warning` | Amber: it works, but something needs care                 |
 
-- Color the mark or the number. Leave the sentence grey.
+- Color one word or number. Leave the sentence grey.
 - Blue takes the place green usually has, so good and bad stay apart for people
   who can't tell red from green. Don't add green.
 - Violet has no meaning of its own. Don't use it for a status.
 - Two or three colored things on a page is normal. Ten means nothing stands out.
-- Every mark has a word with it: in the sentence, or in its `aria-label`.
+- A status is a word, such as "Failed" or "Needs care". Never use a symbol for
+  it: no crosses, checkmarks, exclamation points, warning signs, or emoji.
 - Charts are the exception. Give each series a hue that is easy to tell from its
   neighbors, without green, and keep grey for context.
 
@@ -100,14 +101,13 @@ and `--bg-code`.
 - **Page.** `.page` holds `header`, an optional `nav.toc`, and `main`. Each
   section is a `section` with an `id` and an `h2`.
 - **Section list.** Add `nav.toc` when there are three sections or more. It
-  repeats the headings word for word. If a section reports a problem, put a
-  `.mark` after the heading in the list. Wrap the last word and the mark in a
-  `nowrap` span so they stay together. [page.js](../assets/page.js) marks the
-  current section, and folds the list when it moves above the text.
-- **Marks.** `.mark` is a small dash, and `.success`, `.warning`, and `.danger`
-  turn it into a check, an exclamation mark, or a cross. Give it `role="img"`
-  and an `aria-label`.
-- **Checks.** `ul.checks` puts a mark in front of each thing that was tried.
+  repeats the headings word for word. If a section reports a problem, add
+  `.warning` or `.danger` to its link, which colors the whole entry. The heading
+  itself has to name the problem. [page.js](../assets/page.js) marks the current
+  section, and folds the list when it moves above the text.
+- **Statuses.** `.status` is one small bold word. Add `.success`, `.warning`, or
+  `.danger` to color it.
+- **Checks.** `ul.checks` puts a status in front of each thing that was tried.
 - **Code.** `.code` around `pre` and `code`. Color keywords, functions, types,
   strings, and comments with the spans in the specimen, or leave it plain.
 - **Diffs.** `figure.diff` has the path and line counts in its caption, then

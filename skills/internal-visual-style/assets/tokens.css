@@ -25,7 +25,7 @@
   --on-accent: #0c0818;
   --focus: var(--accent);
 
-  /* Meaning. Color the mark or the number, not the sentence. */
+  /* Meaning. Color one word or number, not the sentence. */
   --status-success: #85bcff;
   --status-warning: #f2c46d;
   --status-danger: #ff8f9f;

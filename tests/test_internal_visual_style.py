@@ -120,6 +120,19 @@ class InternalVisualStyleTests(unittest.TestCase):
             with self.subTest(file=path.name):
                 self.assertIsNone(RETIRED.search(path.read_text()))
 
+    def test_statuses_are_words_not_symbols(self):
+        symbols = re.compile("[!×✓✔✕✖✗✘⚠●■\\U0001f300-\\U0001faff]")
+        sheets = [STYLE / "assets/components.css", REPORT / "assets/report.css"]
+        for path in sheets:
+            for content in re.findall(r'content:[^;]*"([^"]*)"', path.read_text()):
+                with self.subTest(file=path.name, content=content):
+                    self.assertIsNone(symbols.search(content))
+        page = (STYLE / "assets/reference.html").read_text()
+        words = re.findall(r'class="status[^"]*">([^<]*)<', page)
+        self.assertGreater(len(words), 2)
+        for word in words:
+            self.assertRegex(word, r"^[A-Z][a-z ]+$")
+
     def test_every_variable_in_use_is_defined(self):
         defined = set(re.findall(r"(--[\w-]+):", self.tokens + self.components))
         for path in (
@@ -142,8 +155,9 @@ class InternalVisualStyleTests(unittest.TestCase):
         def words(markup: str) -> str:
             return " ".join(re.sub(r"<[^>]*>", "", markup).split())
 
+        nav = page.split('<nav class="toc"', 1)[1].split("</nav>", 1)[0]
         listed = dict(
-            re.findall(r'<a\s+href="#(\w+)"\s*>(.*?)</a\s*>', page, re.DOTALL)
+            re.findall(r'<a\s[^>]*?href="#(\w+)"\s*>(.*?)</a\s*>', nav, re.DOTALL)
         )
         headings = dict(
             re.findall(r'<section id="(\w+)">\s*<h2>(.*?)</h2>', page, re.DOTALL)
