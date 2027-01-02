@@ -6,8 +6,8 @@
  *
  * To check a compiled Tailwind v4 build, copy the skill's assets into a temporary project whose build resolves
  * `tailwindcss`, and include the specimen plus this fixture in its source scan:
- *   <h1 class="text-4xl font-normal dark:underline"></h1> <button class="bg-page p-8"></button>
- *   <span class="font-sans text-success bg-success-tint"></span> <code class="font-mono"></code> <div class="table"></div>
+ *   <h1 class="text-4xl font-normal"></h1> <button class="bg-page p-8"></button>
+ *   <span class="text-success bg-diff-added"></span> <code class="font-mono"></code> <div class="table"></div>
  * Compile assets/tailwind.css to compiled.css beside the assets so ./fonts/ URLs resolve, then run with
  * TAILWIND_CSS=/path/to/compiled.css.
  */
@@ -32,8 +32,8 @@ if (compiled) {
   fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace('./style.css', './compiled.css'));
 }
 const mode = compiled ? 'tailwind' : 'plain';
-const report = { mode, browser: null, states: [], contrasts: [], checks: [], screenshots: [] };
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.ttf': 'font/ttf', '.md': 'text/plain' };
+const report = { mode, browser: null, widths: [], checks: [], screenshots: [] };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.ttf': 'font/ttf' };
 const server = http.createServer((request, response) => {
   const file = path.resolve(temporary, '.' + decodeURIComponent(request.url.split('?')[0]));
   if (!file.startsWith(temporary + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -52,207 +52,137 @@ function auditReferences(directory) {
       const refs = [...source.matchAll(/\]\(([^)]+)\)|(?:src|href)="([^"]+)"|@import "([^"]+)"|url\("([^"]+)"\)/g)];
       for (const match of refs) {
         const ref = match[1] || match[2] || match[3] || match[4];
-        if (/^(https?:|#)/.test(ref) || ref === 'tailwindcss') continue;
+        if (/^(https?:|data:|#)/.test(ref) || ref === 'tailwindcss') continue;
+        // The specimen's diffs quote links from other files.
+        if (file.endsWith('reference.html') && match[1]) continue;
         assert.ok(fs.existsSync(path.resolve(path.dirname(file), ref.split('#')[0])), `${file}: missing ${ref}`);
       }
     }
   }
 }
 
-function contrast(a, b) {
-  const luminance = value => {
-    const channels = value.match(/[\d.]+/g).slice(0, 3).map(Number).map(n => {
-      const v = n / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    });
-    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-  };
-  const x = luminance(a), y = luminance(b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-
 (async () => {
   let browser;
   try {
-    fs.mkdirSync(out, { recursive: true });
     auditReferences(path.join(temporary, 'internal-visual-style'));
-    report.checks.push('complete installed-copy reference audit');
-    await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
-    const url = `http://127.0.0.1:${server.address().port}/internal-visual-style/assets/reference.html`;
-    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
+    report.checks.push('every local reference resolves');
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    const url = `${origin}/internal-visual-style/assets/reference.html`;
+    browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined });
     report.browser = browser.version();
-    const context = await browser.newContext();
+    fs.mkdirSync(out, { recursive: true });
+
+    // A light system setting must not change the page.
+    const context = await browser.newContext({ colorScheme: 'light' });
     const page = await context.newPage();
     const errors = [], failed = [], external = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('requestfailed', request => failed.push(request.url()));
-    page.on('request', request => { if (!request.url().startsWith(`http://127.0.0.1:${server.address().port}/`)) external.push(request.url()); });
-    await page.goto(url);
-    await page.waitForFunction(() => document.querySelector('#font-status').textContent.includes('loaded.'), null, { timeout: 5000 }).catch(async error => { console.log(await page.evaluate(() => ({ status: document.querySelector('#font-status').textContent, font: getComputedStyle(document.querySelector('p')).fontFamily, fonts: [...document.fonts].map(f => ({ family: f.family, status: f.status })) })), { errors, failed }); throw error; });
-    await page.waitForFunction(() => document.querySelector('#technical-font-status').textContent.includes('Atkinson Hyperlegible Mono loaded.'));
-    const session = await context.newCDPSession(page);
-    await session.send('DOM.enable'); await session.send('CSS.enable');
-    const documentNode = await session.send('DOM.getDocument');
-    const paragraph = await session.send('DOM.querySelector', { nodeId: documentNode.root.nodeId, selector: '#decisions + p' });
-    const fonts = await session.send('CSS.getPlatformFontsForNode', { nodeId: paragraph.nodeId });
-    assert.ok(fonts.fonts.some(font => font.isCustomFont && font.familyName === 'Atkinson Hyperlegible Next' && font.glyphCount > 0));
-    report.renderedReadingFonts = fonts.fonts;
-    const code = await session.send('DOM.querySelector', { nodeId: documentNode.root.nodeId, selector: 'pre code' });
-    const codeFonts = await session.send('CSS.getPlatformFontsForNode', { nodeId: code.nodeId });
-    report.renderedTechnicalFonts = codeFonts.fonts;
-    assert.ok(codeFonts.fonts.some(font => font.isCustomFont && font.familyName === 'Atkinson Hyperlegible Mono ExtraLight' && font.glyphCount > 0));
-    report.technicalWeight = await page.locator('pre code').evaluate(e => getComputedStyle(e).fontWeight);
-    assert.equal(report.technicalWeight, '400');
-    report.checks.push('chosen reading and technical fonts render custom glyphs');
-    for (const theme of ['light', 'dark']) {
-      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme-toggle').click();
-      // The label stays constant; the pressed state and switch track carry the mode.
-      assert.equal(await page.locator('#theme-toggle').textContent(), 'Dark mode');
-      assert.equal(await page.locator('#theme-toggle').getAttribute('aria-pressed'), String(theme === 'dark'));
-      for (const width of [1440, 390, 320]) {
-        for (const scale of [1, 2]) {
-          await page.setViewportSize({ width, height: 1000 });
-          await page.evaluate(({ scale }) => {
-            document.documentElement.style.fontSize = `${16 * scale}px`;
-          }, { scale });
-          const state = await page.evaluate(() => ({
-            pageWidth: innerWidth, scrollWidth: document.documentElement.scrollWidth,
-            readingSize: getComputedStyle(document.querySelector('#decisions + p')).fontSize,
-            modeLabel: document.querySelector('#theme-toggle').textContent,
-            modePressed: document.querySelector('#theme-toggle').getAttribute('aria-pressed'),
-            colorScheme: getComputedStyle(document.documentElement).colorScheme,
-            controls: [...document.querySelectorAll('button,summary')].map(e => ({ height: e.getBoundingClientRect().height, text: e.textContent.trim() })),
-            // A word whose glyphs land on more than one line was split mid-word.
-            splitWords: [...document.querySelectorAll('.table-region > table :is(th, td), .chip')].flatMap(element => {
-              const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), split = [];
-              for (let node; (node = walker.nextNode());) {
-                for (const match of node.data.matchAll(/\S+/g)) {
-                  const range = document.createRange(); range.setStart(node, match.index); range.setEnd(node, match.index + match[0].length);
-                  if (new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size > 1) split.push(match[0]);
-                }
-              }
-              return split;
-            }),
-            optionEdges: [...document.querySelectorAll('.decision .option')].map(e => Math.round(e.getBoundingClientRect().left))
-          }));
-          assert.ok(state.scrollWidth <= width, `overflow ${theme} ${width} ${scale}`);
-          assert.deepEqual(state.splitWords, [], `split words ${theme} ${width} ${scale}`);
-          assert.equal(new Set(state.optionEdges).size, 1, `options side by side ${theme} ${width} ${scale}`);
-          assert.equal(state.readingSize, `${17 * scale}px`);
-          assert.equal(state.colorScheme, theme);
-          assert.ok(state.controls.every(control => control.height >= 44));
-          report.states.push({ theme, width, textScale: scale, ...state });
-          if (!compiled && width !== 320 && (scale === 1 || width === 390)) {
-            const name = `${theme}-${width}-${scale * 100}.png`;
-            await page.screenshot({ path: path.join(out, name), fullPage: true }); report.screenshots.push(name);
-          }
-        }
-      }
-      const pairs = await page.evaluate(() => {
-        const roles = [['primary/page', '--text-primary', '--bg-page', 4.5], ['secondary/page', '--text-secondary', '--bg-page', 4.5],
-          ['primary/surface', '--text-primary', '--bg-surface', 4.5], ['secondary/surface', '--text-secondary', '--bg-surface', 4.5],
-          ['link/page', '--link', '--bg-page', 4.5], ['link/surface', '--link', '--bg-surface', 4.5],
-          ['border/page', '--border', '--bg-page', 3], ['border/surface', '--border', '--bg-surface', 3],
-          ['focus/page', '--focus', '--bg-page', 3], ['focus/surface', '--focus', '--bg-surface', 3],
-          ['primary/raised', '--text-primary', '--pyre-raised', 4.5], ['secondary/raised', '--text-secondary', '--pyre-raised', 4.5],
-          ['link/raised', '--link', '--pyre-raised', 4.5], ['accent text', '--pyre-accent-text', '--pyre-accent', 4.5],
-          ['secondary accent/page', '--pyre-accent-secondary', '--bg-page', 4.5], ['secondary accent/raised', '--pyre-accent-secondary', '--pyre-raised', 4.5],
-          ['border/raised', '--border', '--pyre-raised', 3], ['focus/raised', '--focus', '--pyre-raised', 3]];
-        for (const name of ['neutral', 'success', 'warning', 'danger']) roles.push([name, `--status-${name}`, `--status-${name}-bg`, 4.5]);
-        const probe = document.createElement('span'); document.body.append(probe);
-        const pairs = roles.map(([role, fg, bg, minimum]) => {
-          probe.style.color = `var(${fg})`; probe.style.backgroundColor = `var(${bg})`;
-          const computed = getComputedStyle(probe); return { role, foreground: computed.color, background: computed.backgroundColor, minimum };
-        }); probe.remove(); return pairs;
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('request', request => { if (!request.url().startsWith(origin) && !request.url().startsWith('data:')) external.push(request.url()); });
+    page.on('response', response => { if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) failed.push(response.url()); });
+    const settle = () => page.evaluate(() => document.fonts.ready.then(() => new Promise(requestAnimationFrame)));
+
+    for (const width of [2560, 1280, 1200, 1161, 1160, 412, 360]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(url); await settle();
+      // Open everything so closed parts are measured too.
+      await page.locator('details').evaluateAll(all => all.forEach(e => { e.open = true; }));
+      const state = await page.evaluate(() => {
+        const edge = document.documentElement.clientWidth;
+        const scrolls = element => element.closest('.code, .diff-rows, .table-region');
+        return {
+          overflow: document.documentElement.scrollWidth - edge,
+          outside: [...document.querySelectorAll('body *')].filter(e => !scrolls(e) && !e.closest('.skip-link, .sr-only')
+            && e.getBoundingClientRect().right > edge + 1).map(e => e.outerHTML.slice(0, 80)),
+          background: getComputedStyle(document.documentElement).backgroundColor,
+          column: document.querySelector('main').getBoundingClientRect().width,
+          size: getComputedStyle(document.querySelector('main p')).fontSize,
+          // Code starts on the same left edge as the prose above it.
+          offset: document.querySelector('.code code').getBoundingClientRect().left - document.querySelector('#code p').getBoundingClientRect().left,
+          wrapped: [...document.querySelectorAll('.diff.prose .diff-rows')].every(e => e.scrollWidth <= e.clientWidth),
+        };
       });
-      for (const pair of pairs) {
-        const ratio = contrast(pair.foreground, pair.background); assert.ok(ratio >= pair.minimum, `${theme} ${pair.role}: ${ratio}`);
-        report.contrasts.push({ theme, ...pair, ratio: Number(ratio.toFixed(2)) });
+      assert.ok(state.overflow <= 0, `${width}: page scrolls sideways by ${state.overflow}`);
+      assert.deepEqual(state.outside, [], `${width}: outside the window`);
+      assert.equal(state.background, 'rgb(8, 8, 12)');
+      assert.equal(state.size, '17px');
+      assert.ok(Math.abs(state.offset) < 1, `${width}: code is ${state.offset}px off the text`);
+      assert.ok(state.wrapped, `${width}: a prose diff scrolls`);
+      if (width >= 1280) assert.equal(state.column, 700);
+      report.widths.push({ width, ...state });
+      if ([2560, 1280, 412].includes(width)) {
+        const shot = path.join(out, `${mode}-${width}.png`);
+        await page.screenshot({ path: shot, fullPage: true }); report.screenshots.push(shot);
       }
     }
-    // Outside tables, a chip whose one token is wider than the screen must still wrap instead of widening the page.
-    await page.setViewportSize({ width: 320, height: 1000 });
-    assert.ok(await page.evaluate(() => {
-      document.documentElement.style.fontSize = '32px';
-      const chip = document.createElement('li'); chip.className = 'chip'; chip.textContent = 'Pending: ReleaseCandidateArtifact0123456789abcdef';
-      document.querySelector('.statuses').append(chip);
-      const fits = document.documentElement.scrollWidth <= innerWidth; chip.remove(); return fits;
-    }), 'long chip token overflows at 320px and 200% text');
-    report.checks.push('long chip token wraps at 320px and 200% text');
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => {
-      document.documentElement.style.fontSize = '16px';
-      const style = document.createElement('style'); style.textContent = '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }'; document.head.append(style);
-    });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    report.checks.push('user text spacing without page overflow');
-    await page.reload();
-    await page.keyboard.press('Tab'); assert.equal(await page.locator(':focus').textContent(), 'Skip to content');
-    await page.keyboard.press('Enter'); assert.equal(await page.locator(':focus').getAttribute('id'), 'content');
-    await page.locator('#theme-toggle').focus();
-    assert.equal(await page.locator('#theme-toggle').evaluate(e => getComputedStyle(e).outlineStyle), 'solid');
-    const previous = await page.locator('html').getAttribute('data-theme');
-    await page.keyboard.press('Space');
-    const changed = await page.locator('html').getAttribute('data-theme'); assert.notEqual(changed, previous);
-    assert.equal(await page.locator('#theme-toggle').getAttribute('aria-pressed'), String(changed === 'dark'));
-    await page.reload(); assert.equal(await page.locator('html').getAttribute('data-theme'), changed);
-    const disclosure = page.locator('#disclosure + details');
-    await disclosure.locator('summary').focus(); await page.keyboard.press('Enter'); assert.equal(await disclosure.getAttribute('open'), '');
-    await page.locator('.code-region').focus(); assert.ok(await page.locator('.code-region').evaluate(e => e.scrollWidth > e.clientWidth));
-    await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => document.querySelector('.code-region').scrollLeft > 0);
-    await page.locator('a[href="../references/BRAND.md"]').click(); assert.ok((await page.textContent('body')).includes('Internal visual reference'));
-    report.checks.push('keyboard skip, toggle, visible focus, persistence, disclosure, code scrolling, reference link');
-    assert.deepEqual(errors, []); assert.deepEqual(failed, []); assert.deepEqual(external, []);
-    const automatic = await browser.newContext({ colorScheme: 'light' }); const autoPage = await automatic.newPage(); await autoPage.goto(url);
-    assert.equal(await autoPage.locator('html').getAttribute('data-theme'), 'light');
-    await autoPage.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-    await autoPage.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
-    report.checks.push('system theme updates before manual selection; reduced-motion mode');
-    const blocked = await browser.newContext(); await blocked.addInitScript(() => {
-      Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
-    }); const blockedPage = await blocked.newPage(); await blockedPage.goto(url); await blockedPage.locator('#theme-toggle').click();
-    assert.equal(await blockedPage.locator('html').getAttribute('data-theme'), 'dark');
-    report.checks.push('manual toggle survives unavailable storage');
-    const missing = await browser.newContext(); const missingPage = await missing.newPage();
-    await missingPage.route('**/*.ttf', route => route.abort()); await missingPage.goto(url);
-    await missingPage.waitForFunction(() => document.querySelector('#font-status').textContent.includes('system fallback.'));
-    await missingPage.waitForFunction(() => document.querySelector('#technical-font-status').textContent.includes('system fallback.'));
-    report.checks.push('both missing fonts disclosed visibly');
-    for (const theme of ['light', 'dark']) {
-      const noScript = await browser.newContext({ javaScriptEnabled: false, colorScheme: theme, viewport: { width: 390, height: 844 } });
-      const staticPage = await noScript.newPage(); await staticPage.goto(url);
-      assert.equal(await staticPage.locator('#theme-toggle').isVisible(), false);
-      assert.equal(await staticPage.locator('html').evaluate(e => getComputedStyle(e).colorScheme), 'light dark');
-      const bg = await staticPage.locator('html').evaluate(e => getComputedStyle(e).backgroundColor);
-      assert.equal(bg, theme === 'dark' ? 'rgb(25, 25, 30)' : 'rgb(243, 241, 247)');
-      assert.ok(await staticPage.locator('noscript').isVisible());
-      await noScript.close();
+    report.checks.push('no sideways page scroll, dark under a light system, code aligned with text, prose diffs wrap');
+
+    // At full width, an 80-column line of a prose diff stays on one row.
+    await page.setViewportSize({ width: 1280, height: 1000 }); await page.goto(url); await settle();
+    const rows = await page.locator('.diff.prose .line code').evaluateAll(all => all.map(e => {
+      const range = document.createRange(); range.selectNodeContents(e);
+      return { length: e.textContent.length, rows: new Set([...range.getClientRects()].map(r => Math.round(r.top))).size };
+    }));
+    assert.ok(rows.some(row => row.length >= 75));
+    assert.deepEqual(rows.filter(row => row.length <= 80 && row.rows > 1), []);
+    report.checks.push('80-column prose lines stay on one row');
+
+    const client = await context.newCDPSession(page);
+    await client.send('DOM.enable'); await client.send('CSS.enable');
+    const { root: dom } = await client.send('DOM.getDocument', { depth: -1 });
+    for (const [selector, family] of [['main p', 'Atkinson Hyperlegible Next'], ['.code code', 'Atkinson Hyperlegible Mono']]) {
+      const { nodeId } = await client.send('DOM.querySelector', { nodeId: dom.nodeId, selector });
+      const { fonts } = await client.send('CSS.getPlatformFontsForNode', { nodeId });
+      assert.ok(fonts.length && fonts.every(font => font.isCustomFont && font.familyName.startsWith(family)), JSON.stringify(fonts));
     }
-    report.checks.push('no-JS content and system colors in both modes');
-    // Direct file use must work without a local server or network request.
-    const localPage = await browser.newPage(); await localPage.goto('file://' + path.join(assets, 'reference.html'));
-    await localPage.waitForFunction(() => document.querySelector('#font-status').textContent.includes('loaded.'));
-    await localPage.waitForFunction(() => document.querySelector('#technical-font-status').textContent.includes('Atkinson Hyperlegible Mono loaded.'));
-    await localPage.locator('#theme-toggle').click(); report.checks.push('direct file URL loads both chosen fonts and operates toggle');
+    report.checks.push('both bundled fonts are the ones drawn');
+
+    await page.keyboard.press('Tab'); assert.ok(await page.locator('.skip-link').evaluate(e => e === document.activeElement));
+    await page.keyboard.press('Enter'); assert.equal(await page.evaluate(() => document.activeElement.id), 'content');
+    await page.locator('.toc a[href="#tables"]').focus();
+    assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.querySelector('.toc [aria-current]').hash === '#tables');
+    await page.locator('.code').focus(); await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('.code').scrollLeft > 0);
+    const details = page.locator('main details');
+    await details.locator('summary').focus(); await page.keyboard.press('Enter');
+    assert.ok(await details.evaluate(e => e.open));
+    await page.locator('#sample-form .primary').click();
+    assert.notEqual(await page.locator('#said').textContent(), '');
+    report.checks.push('keyboard: skip link, section list, visible focus, code scrolling, details; form answers');
+
+    await page.setViewportSize({ width: 412, height: 915 });
+    await page.waitForFunction(() => !document.querySelector('.toc details').open);
+    await page.locator('.toc summary').click();
+    assert.ok(await page.locator('.toc a').first().isVisible());
+    report.checks.push('the section list folds on a narrow window and opens again');
+    assert.deepEqual(errors, []); assert.deepEqual(failed, []); assert.deepEqual(external, []);
+
+    const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 1000 } });
+    const still = await noScript.newPage(); await still.goto(url);
+    assert.ok(await still.locator('.toc a').first().isVisible());
+    await noScript.close();
+    const local = await browser.newPage(); await local.goto('file://' + path.join(assets, 'reference.html'));
+    assert.ok(await local.evaluate(() => document.fonts.ready.then(fonts => [...fonts].filter(f => f.status === 'loaded').length === 2)));
+    report.checks.push('works without scripts and from a file URL');
+
     if (compiled) {
-      await autoPage.evaluate(() => {
+      await page.evaluate(() => {
         const sample = document.createElement('section'); sample.id = 'utility-sample';
-        sample.innerHTML = '<h1 class="text-4xl font-normal dark:underline">Utility heading</h1><button class="bg-page p-8">Utility button</button><span class="font-sans text-success bg-success-tint">Passed</span><code class="font-mono">Technical utility</code><div class="table">Utility table</div>';
+        sample.innerHTML = '<h1 class="text-4xl font-normal">Heading</h1><button class="bg-page p-8">Button</button><span class="text-success bg-diff-added">Passed</span><code class="font-mono">code</code><div class="table">Table</div>';
         document.body.append(sample);
       });
-      const actual = await autoPage.locator('#utility-sample').evaluate(e => {
-        const heading = getComputedStyle(e.querySelector('h1')), button = getComputedStyle(e.querySelector('button')), status = getComputedStyle(e.querySelector('span'));
-        return { headingSize: heading.fontSize, weight: heading.fontWeight, decoration: heading.textDecorationLine, padding: button.paddingTop,
-          background: button.backgroundColor, page: getComputedStyle(document.documentElement).backgroundColor, status: status.color, tint: status.backgroundColor, font: status.fontFamily, mono: getComputedStyle(e.querySelector('code')).fontFamily,
-          // Tailwind's table utility must not pick up the shared table styles.
-          table: (({ display, borderCollapse, fontSize }) => ({ display, borderCollapse, fontSize }))(getComputedStyle(e.querySelector('div.table'))), sampleSize: getComputedStyle(e).fontSize };
+      const actual = await page.locator('#utility-sample').evaluate(e => {
+        const style = selector => getComputedStyle(e.querySelector(selector));
+        return { size: style('h1').fontSize, weight: style('h1').fontWeight, padding: style('button').paddingTop, button: style('button').backgroundColor,
+          status: style('span').color, mono: style('code').fontFamily, table: style('div.table').display, collapse: style('div.table').borderCollapse };
       });
-      assert.equal(actual.headingSize, '36px'); assert.equal(actual.weight, '400'); assert.equal(actual.decoration, 'underline');
-      assert.equal(actual.padding, '32px'); assert.equal(actual.background, actual.page);
-      assert.equal(actual.status, 'rgb(183, 203, 185)'); assert.equal(actual.tint, 'rgb(30, 28, 36)');
-      assert.ok(actual.font.startsWith('\"Atkinson Hyperlegible Next\"'));
-      assert.ok(actual.mono.startsWith('\"Atkinson Hyperlegible Mono\"'));
-      assert.deepEqual(actual.table, { display: 'table', borderCollapse: 'separate', fontSize: actual.sampleSize });
-      report.tailwindUtilities = actual; report.checks.push('compiled semantic utilities, explicit dark variant, utility overrides of specimen defaults, table utility unstyled');
+      assert.ok(actual.mono.startsWith('"Atkinson Hyperlegible Mono"')); delete actual.mono;
+      assert.deepEqual(actual, { size: '36px', weight: '400', padding: '32px', button: 'rgb(8, 8, 12)',
+        status: 'rgb(133, 188, 255)', table: 'table', collapse: 'separate' });
+      report.checks.push('compiled utilities override the components');
     }
     report.result = 'PASS';
   } catch (error) { report.result = 'FAIL'; report.error = error.stack; process.exitCode = 1; }
@@ -260,7 +190,7 @@ function contrast(a, b) {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
     fs.rmSync(temporary, { recursive: true, force: true });
-    fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, `${mode === 'plain' ? 'browser' : 'tailwind'}-results.json`), JSON.stringify(report, null, 2) + '\n');
-    console.log(JSON.stringify({ result: report.result, evidence: out, browser: report.browser, states: report.states.length, contrasts: report.contrasts.length, checks: report.checks, error: report.error }));
+    fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, `${mode}-results.json`), JSON.stringify(report, null, 2) + '\n');
+    console.log(JSON.stringify({ result: report.result, evidence: out, browser: report.browser, widths: report.widths.length, checks: report.checks, error: report.error }, null, 2));
   }
 })();

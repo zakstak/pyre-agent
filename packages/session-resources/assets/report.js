@@ -3,7 +3,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const dpr = () => devicePixelRatio || 1;
 
-  // Colours come from the page's tokens. A probe resolves var(), light-dark() and color-mix() to something canvas accepts.
+  // Colours come from the page's tokens. A probe resolves var() and color-mix() to something canvas accepts.
   const probe = document.body.appendChild(document.createElement("i"));
   const C = {};
   const NAMES = [
@@ -439,13 +439,6 @@
       const [min, max] = xr();
       plots[0].setScale("x", { min, max });
     };
-    matchMedia("(prefers-color-scheme: dark)").addEventListener(
-      "change",
-      () => {
-        readTheme();
-        plots.forEach((u) => u.redraw(false));
-      },
-    );
   }
   document.fonts.ready.then(init);
 })();

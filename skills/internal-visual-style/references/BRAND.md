@@ -1,224 +1,174 @@
-# Internal visual reference
+# The internal visual style
 
-## Scope
+One dark column, comfortable to read for a long time, with almost no color. Use
+it for plans, reviews, findings, reports, and notes that someone reads later. It
+has one look: no palettes, no light mode, no theme switch.
 
-Use this reference for UI and theming work that has no product design system.
-That includes developer plans, review pages, reports, and ad hoc visual
-artifacts. Explicit task instructions come first, then product branding. If a
-product owns part of its design, fill only the gaps from this reference and do
-not restyle the product.
+[reference.html](../assets/reference.html) shows every piece below with markup
+to copy. Open it before you build a page.
 
-[../assets/tokens.css](../assets/tokens.css) holds every color, type, spacing,
-and size value. [../assets/components.css](../assets/components.css) holds the
-shared components. [../assets/reference.html](../assets/reference.html) shows
-them together in both modes. This file explains how to use them.
+This guide gives way to the task's own visual instructions, then to the design
+system of the product being worked on. Where a product covers only part of the
+design, fill the gaps with what fits, and don't rebrand the product.
 
-## Principles
+## Write for the person who reads it later
 
-- Lead with the content. The first screen shows the title, the result, and the
-  next action. Put coverage notes, provenance, and caveats in a disclosure or
-  the footer.
-- Keep the page quiet. Use the charcoal and violet layers and thin separators.
-  Do not add gradients, shadows, blur, translucent text, or decoration.
-- Show structure with spacing and type before boxes. Use a panel for one unit of
-  work, such as a file or a form. Do not nest panels.
-- Give each view one primary action. Use the default button for other actions
-  and the quiet button for low-weight ones such as **Collapse all**.
-- Put a control next to the thing it changes. A comment composer opens under the
-  code it quotes, not in a fixed area elsewhere on the page.
-- Do not show diagnostics as UI. Font-loading reports, internal IDs, and raw
-  JSON belong in validation output unless the reader asked for them.
-- Use short, literal headings and labels in sentence case. Write **Finish
-  review**, not **Save and restore review workflow**.
+The page is read cold, often days later, by someone who wasn't there. The words
+matter more than the layout.
 
-## Color
+- **A heading says what its section says.** Someone who reads only the headings
+  should learn what happened. If a heading would fit on any other page, rewrite
+  it.
 
-Use roles, not hex values. Each role switches with the mode.
+  | A label       | What it should say                         |
+  | ------------- | ------------------------------------------ |
+  | Findings      | Uploads fail when the phone sleeps         |
+  | Risks         | A renamed file would break session reports |
+  | Test coverage | Only the merge rule has a test             |
+  | Next steps    | Two things are yours to decide             |
 
-| Role           | Token                                                     | Use                                           |
-| -------------- | --------------------------------------------------------- | --------------------------------------------- |
-| Page           | `--bg-page`                                               | Page canvas and the app bar                   |
-| Surface        | `--bg-surface`                                            | Panels and file cards                         |
-| Raised         | `--bg-raised`                                             | Headers inside panels, buttons, comment cards |
-| Code           | `--bg-code`                                               | Code, diffs, and text fields                  |
-| Sidebar        | `--pyre-sidebar`                                          | Side navigation                               |
-| Primary text   | `--text-primary`                                          | Body text and any text on a tinted fill       |
-| Secondary text | `--text-secondary`                                        | Metadata, hints, and line numbers             |
-| Separator      | `--separator`                                             | Decorative lines around and between panels    |
-| Control border | `--border`                                                | Boundaries of fields and buttons              |
-| Accent         | `--pyre-accent`, `--focus`                                | Focus rings, current item, the agent's voice  |
-| Link           | `--link`                                                  | Links                                         |
-| Action         | `--pyre-action`                                           | The primary button only                       |
-| Subtle         | `--pyre-subtle`                                           | Hover fills, callouts, and diff hunk rows     |
-| Status         | `--status-success`, `--status-warning`, `--status-danger` | Results, paired with words                    |
-| Diff tints     | `--pyre-diff-addition`, `--pyre-diff-deletion`            | Added and deleted diff rows                   |
-| Selection      | `--pyre-selection`                                        | Selected text                                 |
+- **The title is the answer**, not the kind of document. Write "Unattended
+  merging now needs you to ask for it by name", not "Review of pull request
+  112".
+- **The lead is one or two sentences** that finish the title's thought. It isn't
+  a summary of the sections.
+- **Use plain, direct sentences.** No sales tone, no slogans, no eyebrow labels
+  over headings, no "Overview", "Key takeaways", or "At a glance". Don't tell
+  the reader a thing is important or exciting.
+- **Say what a thing does** before giving its name. A reader who doesn't know
+  the project's vocabulary should still follow.
+- **Put provenance last.** Commit hashes, tool versions, and how you checked go
+  at the end or in `details`, unless they are the point.
 
-The colors come from palettes. A palette is a hue its neutrals lean to, how much
-they lean in each mode, how dark its dark page is, and its accent and action
-colors; tokens.css derives every surface, text, and border role from those in
-OKLCH, so each palette works in both modes. The default palette, `lifted`, keeps
-the brand palette's hues: its light surfaces match the reference, and its dark
-page is the reference's editor color, so code sits level with its card instead
-of below it, and borders stay below text. The signal colors (success, error,
-warning, and the link) are shared by every palette.
-[reference-theme-contract.json](reference-theme-contract.json) records the
-source contract, SHA-256
-`15c1cde8fa5d169c755d492c851d5a8c36e5e9cc28110f8400b4cc0f543ae97c`, including
-its full contrast matrix; its dark surfaces are the ones the first version
-shipped, before the roles were lifted.
+## Use less than you think
 
-The other palettes are `violet`, `charcoal`, `slate`, `ocean`, `forest`, `sand`,
-`ember`, `rose`, and `mono`. A document chooses one with `data-palette` on the
-root; theme.js applies the saved choice from local storage
-(`internal-visual-style-palette`) before the first paint. An element with its
-own `data-palette` recomputes every role, so a swatch shows a palette as it is.
-To add a palette, add one block of parameters to tokens.css and verify the
-result in both modes.
+Nearly all of the page is grey text on near-black. Hierarchy comes from size and
+space.
 
-If you need a role that does not exist, add it to tokens.css and verify it in
-both modes. Derive it from existing roles with `color-mix()` where possible. Do
-not put color values in component CSS, HTML, or Tailwind configuration.
+- No cards, panels, bands, tinted callouts, badges, or icons for decoration.
+  Separate sections with space.
+- No row of big numbers at the top, unless the page is a measurement and the
+  numbers are the answer.
+- No second column of content. The section list is the only thing beside the
+  text.
+- One primary button per page. Every other button is plain text.
+- If a page looks busy, cut words or sections before you restyle it.
 
-Some source pairs fail contrast. Secondary text must not sit on the overlay,
-input, subtle, highlight, message, or sidebar-selection fills. Switch it to
-primary text on those fills, including on hover. Status text sits on the surface
-fill. The neutral status uses primary text on the raised fill.
+## Color means something or it isn't there
 
-Status colors keep one meaning each. Success means a verified good result.
-Warning means something needs attention. Danger means a failure or a destructive
-action. Pending work and ordinary metadata use the neutral chip. Color never
-carries a result alone.
+| Role               | Use                                                       |
+| ------------------ | --------------------------------------------------------- |
+| `--text-heading`   | Headings and bold text                                    |
+| `--text-primary`   | Sentences                                                 |
+| `--text-secondary` | Lead, notes, captions, quiet buttons                      |
+| `--text-faint`     | Line numbers, code comments, bullets                      |
+| `--accent`         | Links, current section, chosen option, the primary button |
+| `--status-success` | Blue: it works, or it was added                           |
+| `--status-danger`  | Pink-red: it failed, or it was removed                    |
+| `--status-warning` | Amber: it works, but something needs care                 |
 
-## Typography
+- Color one word or number. Leave the sentence grey.
+- Blue takes the place green usually has, so good and bad stay apart for people
+  who can't tell red from green. Don't add green.
+- Violet has no meaning of its own. Don't use it for a status.
+- Two or three colored things on a page is normal. Ten means nothing stands out.
+- A status is a word, such as "Failed" or "Needs care". Never use a symbol for
+  it: no crosses, checkmarks, exclamation points, warning signs, or emoji.
+- Charts are the exception. Give each series a hue that is easy to tell from its
+  neighbors, without green, and keep grey for context.
 
-| Style      | Token               | Size and weight             | Use                        |
-| ---------- | ------------------- | --------------------------- | -------------------------- |
-| Title      | `--size-title`      | 26px, 650                   | One per page               |
-| Heading    | `--size-heading`    | 20px, 650                   | Sections                   |
-| Subheading | `--size-subheading` | 17px, 650                   | Units inside a section     |
-| Body       | `--size-reading`    | 17px, 400, line height 1.55 | Prose                      |
-| Small      | `--size-small`      | 15px, 400 or 600            | Labels, metadata, hints    |
-| Technical  | `--size-technical`  | 14px, Mono                  | Code, diffs, paths, hashes |
+[tokens.css](../assets/tokens.css) owns the values. Don't copy hex codes into a
+page. If you change a text color, keep at least 4.5:1 against both `--bg-page`
+and `--bg-code`.
 
-Atkinson Hyperlegible Next is the reading font. Atkinson Hyperlegible Mono is
-the technical font. Buttons and field labels use weight 600. Avoid synthetic
-italics and long italic passages. Set file paths, commit hashes, and commands in
-the technical font. Technical text never drops below 14px.
+## Type and spacing
 
-## Layout
+- Atkinson Hyperlegible Next for reading and Atkinson Hyperlegible Mono for
+  code, paths, and commands. Figures in a table use the reading font with
+  `tabular-nums`.
+- Body text is 17px with a 1.65 line height, in lines of about 75 characters.
+  Code is 13.5px. Nothing is smaller than the 12.5px line numbers.
+- One `h1`, then `h2` for sections and `h3` inside them. Use weight 600 for
+  headings and bold, and 400 for the rest. No capitals for style, no italics for
+  long text.
+- The column is 700px. A page of charts or wide tables can set a larger
+  `--column`. Keep paragraphs at `--measure-reading`.
+- Sections sit 80px apart, or 64px on a phone. Inside a section, use the
+  `--space-*` steps.
 
-- The spacing scale is `--space-1` through `--space-7`: 4, 8, 12, 16, 24, 32,
-  and 48px.
-- Prose stays within `--measure-reading` (68ch). Work areas stay within
-  `--measure-work` (1180px).
-- Chips use 6px corners. Controls and code use 8px. Panels use 10px.
-- An app bar holds the page name on the left and global controls on the right,
-  with the mode switch last. It sticks to the top on wide screens and scrolls
-  away on phones.
-- Use a sidebar only to move between many items, such as changed files. Hide it
-  below 1024px.
-- Long units, such as a file in a diff, can have a sticky header placed below
-  the app bar.
-- Phones get one column and 16px page padding. At 320px with enlarged text,
-  padding shrinks through `clamp()` to recover reading width.
+## Pieces
 
-## Components
+- **Page.** `.page` holds `header`, an optional `nav.toc`, and `main`. Each
+  section is a `section` with an `id` and an `h2`.
+- **Section list.** Add `nav.toc` when there are three sections or more. It
+  repeats the headings word for word. If a section reports a problem, add
+  `.warning` or `.danger` to its link, which colors the whole entry. The heading
+  itself has to name the problem. [page.js](../assets/page.js) marks the current
+  section, and folds the list when it moves above the text.
+- **Statuses.** `.status` is one small bold word. Add `.success`, `.warning`, or
+  `.danger` to color it.
+- **Checks.** `ul.checks` puts a status in front of each thing that was tried.
+- **Code.** `.code` around `pre` and `code`. Color keywords, functions, types,
+  strings, and comments with the spans in the specimen, or leave it plain.
+- **Diffs.** `figure.diff` has the path and line counts in its caption, then
+  rows with one line number, a sign, and the code. Removed rows use the old
+  number. Add `.prose` for Markdown and other text, which wraps instead of
+  scrolling. Show the lines that matter, not the whole file.
+- **Tables.** Put a `table` in a `.table-region`. Use one when people compare
+  rows, not to lay out text. `.stacked` turns rows into short blocks on a phone.
+- **Decisions.** An `h3` asks the question. `ul.options` lists the choices, each
+  with a bold name and a sentence on what it costs. Add `.chosen` to the picked
+  one and say "(chosen)" in a `.sr-only` span.
+- **Steps.** `ol.steps` only when the order matters.
+- **Notes.** `.note` is an aside the reader can skip. One or two per page.
+- **Forms.** `.fields` and `.field` with a visible label, `.choice` for a
+  checkbox, and `.actions` for the buttons. Toggle buttons use `aria-pressed`.
+- **Details.** `details` for material most readers skip, such as the full list
+  of files. Don't hide the main point in one.
 
-The classes below are in components.css. The specimen shows each one.
+Wide code and tables scroll inside their own block, never the page. Give that
+block `tabindex="0"`, `role="region"`, and an `aria-label`.
 
-- **Buttons.** `button` is the default. `.primary` marks the one primary action.
-  `.quiet` has no border or fill until hover. Every button is at least 44px
-  tall. Toggle buttons use `aria-pressed`.
-- **Mode switch.** `.theme-toggle` keeps the label **Dark mode** in a
-  `.theme-label` span. The track and `aria-pressed` show the state. On phones
-  the label is visually hidden but stays the accessible name, so the app bar
-  fits one row. Load theme.js in the head; it applies the saved mode and palette
-  before the first paint.
-- **Fields.** Text fields, selects, and text areas sit on the code fill with a
-  control border. Give every field a label. A visually hidden label is
-  acceptable only for a filter field whose placeholder states its purpose.
-- **Panels.** `.panel` with `.panel-body` padding.
-- **Chips.** `.chip` for metadata, with `.success`, `.warning`, and `.danger`
-  variants that add a dot and a border.
-- **Notices.** `.notice` explains a condition. Start it with a bold sentence
-  that states the condition. Status variants color the edge and that sentence.
-- **Disclosures.** `details` and `summary` get one chevron style everywhere. Use
-  them for secondary material, not for the main content.
-- **Code.** `.code-region` scrolls wide code inside a labeled, focusable region.
-- **Tables.** Put a `table` directly inside a labeled, focusable
-  `.table-region`. The region styles the table, so a table outside one stays
-  unstyled. Cells break words only to avoid overflow, so on a narrow screen the
-  table scrolls inside its region and no label or link splits mid-word. The
-  region does not use a `.table` class, because Tailwind's `table` utility owns
-  that name.
-- **Decisions.** `.decision` holds one question, its options, and the outcome in
-  one reading column. Each option is a `.panel.panel-body.option`. Mark the
-  choice with `.chosen` and a **Chosen** chip, and put pros and cons in
-  `.tradeoffs`. Stack the options. Do not place them side by side, because
-  options differ in length and a grid stretches the short ones into empty boxes.
-  Compare options or summarize several decisions in a table. After a decision,
-  rejected options can collapse into `details`.
-- **Diffs.** `.diff` is a unified table with old and new line numbers, tinted
-  added and deleted rows, and a colored left edge. Row actions appear on hover
-  and keyboard focus, and stay visible on touch screens.
-- **Toasts.** Show one short message at a time in a polite live region at the
-  bottom of the screen. Hide it after a few seconds unless it offers **Undo**.
+## What goes on each kind of page
 
-## Interaction
+- **Plan.** What changes and why, the decisions that are open, the steps, and
+  how you will know it's done. Put the decisions before the steps.
+- **Code review.** What the change does now, file by file in the order that
+  explains it best, with the few diffs that matter. Problems come first.
+- **Findings.** What happens, why, the evidence, and what fixes it.
+- **Short note.** A title, a few paragraphs, and no section list.
 
-- Hover uses the subtle fill. Keyboard focus always shows a 2px accent outline
-  with a 2px offset.
-- A disabled control uses secondary text on the surface fill. If the reason is
-  not obvious, say it nearby.
-- An empty state is one sentence that says what is missing and what to do next.
-- Transitions last 150ms or less and only show state changes. Reduced motion
-  turns them off.
-- Every action works from the keyboard. Escape closes an inline editor and
-  returns focus to the control that opened it. Ctrl+Enter submits a multi-line
-  comment.
+## Use it in a page
 
-## Accessibility targets
+For plain HTML, link [style.css](../assets/style.css), which imports tokens.css,
+fonts.css, and components.css. Add page.js with `defer` if the page has a
+section list. Keep the relative paths when you copy the files.
 
-- Text contrast is at least 4.5:1, or 3:1 for large text. Control boundaries and
-  focus rings are at least 3:1.
-- Targets are at least 44px. Dense row actions inside code and diffs are 24px,
-  which meets the WCAG 2.2 AA target size. A 44px row would make a diff
-  unreadable.
-- Pages work at 320px wide and at 200% text without page-level horizontal
-  scrolling. Wide code and tables scroll inside labeled regions.
-- Zoom and user text-spacing overrides keep working. Prose is left-aligned with
-  ordinary casing. Do not claim that a font treats dyslexia.
+For one file that works offline, put the contents of tokens.css, components.css,
+and both fonts as `data:` URLs in a `style` element, and page.js in a `script`.
 
-## Browser use
+For Tailwind v4, use [tailwind.css](../assets/tailwind.css) as an entry in the
+project's own build. Components load as a layer, so utilities override them. The
+colors are named `text-ink`, `text-muted`, `bg-page`, `text-accent`, and so on.
+The page is always dark, so leave out `dark:` variants. Don't use the browser
+CDN build.
 
-For plain HTML, link [../assets/style.css](../assets/style.css). It imports
-tokens.css, fonts.css, and components.css. Include
-[../assets/theme.js](../assets/theme.js) in the head before the styles and add
-the mode switch shown in reference.html. The script applies a saved choice,
-follows the system while no choice is saved, and keeps working when storage is
-unavailable. Without JavaScript, CSS follows the system mode and the switch
-stays hidden.
+## Check the page
 
-For Tailwind v4, use [../assets/tailwind.css](../assets/tailwind.css) as an
-entry in the consumer's existing build. It imports Tailwind, the tokens, the
-font declarations, and components.css as a components layer, so utilities
-override component defaults. The `@theme inline` aliases point at the semantic
-variables. The `dark` variant follows `data-theme="dark"`. Do not use the
-browser CDN runtime or add a Tailwind v3 configuration. See the official
-[theme variable](https://tailwindcss.com/docs/theme) and
-[dark mode](https://tailwindcss.com/docs/dark-mode) references.
-
-Keep relative paths when you copy the assets. A compiler can leave the font URL
-relative to its output. Inspect the built CSS and serve the font at the resolved
-URL. Offline single-file artifacts embed the tokens, components, and fonts
-directly. The CSS uses `light-dark()`, `color-mix()`, and container query units,
-so target current browsers.
+1. Look at screenshots of the whole page on a wide screen, at about 1280px, and
+   at 412px. A passing check doesn't mean that it looks right.
+2. Read only the headings. They should tell the story.
+3. Scroll sideways at 360px. Only code and tables should move.
+4. Use the keyboard to reach every link and control, and check that focus is
+   visible.
+5. Confirm that both Atkinson fonts loaded and that nothing came from the
+   network.
+6. Say what you checked and what you didn't.
 
 ## Fonts
 
-Both bundled upright variable fonts cover weights 200 through 800. System font
-stacks are the fallback if a bundled font cannot load.
+Both bundled upright variable fonts cover weights 200 through 800. System fonts
+are the fallback if one cannot load.
 
 The reading font comes from
 [Google Fonts](https://github.com/google/fonts/tree/51303ca9e8ac9dcea7b12d307ba568fd0e6fcfca/ofl/atkinsonhyperlegiblenext).
@@ -234,17 +184,3 @@ with the technical font. Ship both notices with any artifact that embeds the
 fonts. See
 [Braille Institute's font information](https://www.brailleinstitute.org/freefont/)
 for provenance.
-
-## Validate each output
-
-1. Look at real screenshots at 1440px, 390px, and 320px wide, in both modes, at
-   100% and 200% text. Passing checks do not prove that a page looks right.
-2. Use the keyboard alone to reach the content, switch modes, open disclosures,
-   and complete the main task. Check that focus stays visible.
-3. Measure text contrast against the rendered background in both modes,
-   including derived fills such as diff tints.
-4. Inspect the rendered fonts, not only the `font-family` declarations. Test a
-   missing-font case.
-5. Confirm that the page makes no external requests and that every local
-   reference resolves.
-6. Report the browsers, sizes, and font results you tested, and any limits.

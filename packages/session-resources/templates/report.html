@@ -2,7 +2,7 @@
 {%- if let Some(q) = v.qualifier %}<abbr title="{{ q.reason }}">{{ q.symbol }}</abbr> {% endif %}{{ v.text -}}
 {%- endmacro -%}
 <!doctype html>
-<html lang="en" data-palette="violet">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,8 +28,8 @@
   <div class="bar">
     <span class="n" id="sr-time">{{ c.range }}</span>
     <span class="hint sub">drag to zoom</span>
-    <button id="sr-reset" class="quiet" hidden>Reset zoom</button>
-    <button id="sr-machine" aria-pressed="false">Machine</button>
+    <button id="sr-reset" hidden>Reset zoom</button>
+    <button id="sr-machine" aria-pressed="false">Show the whole machine</button>
   </div>
   <div class="lanes">
     {%- for lane in c.lanes %}
@@ -55,7 +55,7 @@
 {%- endif %}
 
 <section>
-  <h2>Where it went</h2>
+  <h2>What each task used</h2>
   <table>
     <thead><tr>
       <th class="l">Thread</th><th>CPU</th><th class="x"></th><th>Memory peak</th><th class="x">GiB·h</th>
@@ -81,7 +81,7 @@
 
 {%- if !turns.is_empty() %}
 <section>
-  <h2>Turns</h2>
+  <h2>What each turn used</h2>
   <table>
     <thead><tr>
       <th class="l">Turn</th><th class="l x">Start</th><th class="l">Status</th><th class="x">Duration</th><th>CPU</th>
@@ -107,7 +107,7 @@
 
 {%- if let Some(m) = machine %}
 <section>
-  <h2>Machine <span class="sub">{{ m.sub }}</span></h2>
+  <h2>How busy the machine was <span class="sub">{{ m.sub }}</span></h2>
   <div class="meters">
     {%- for meter in m.meters %}
     <div class="meter">{{ meter.label }}<br><b>{{ meter.value }}</b> <span class="sub">{{ meter.of }}</span>
@@ -127,14 +127,14 @@
 <section>
   {%- if !overhead.is_empty() %}
   <details>
-    <summary>Sampler overhead <span class="x">{{ overhead_summary }}</span></summary>
+    <summary>What measuring cost <span class="x">{{ overhead_summary }}</span></summary>
     <dl class="facts">
       {%- for (k, v) in overhead %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor -%}
     </dl>
   </details>
   {%- endif %}
   <details>
-    <summary>Method</summary>
+    <summary>How this was measured</summary>
     <div class="notes stack">
       {%- for p in method %}<p>{{ p }}</p>{% endfor %}
       {%- if !thread_id.is_empty() %}<p>Thread <code>{{ thread_id }}</code></p>{% endif %}

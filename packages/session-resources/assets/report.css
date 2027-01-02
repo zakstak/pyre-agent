@@ -1,40 +1,40 @@
-/* Report roles. Series hues are the dataviz categorical set in a validated order; greys are context. */
+/* Report roles. Series hues passed the dataviz categorical checks in this order on --bg-page; greys are context. */
 :root {
-  --sr-s1: light-dark(#6250d6, #9085e9);
-  --sr-s2: light-dark(#eb6834, #d95926);
-  --sr-s3: light-dark(#1baf7a, #199e70);
-  --sr-s4: light-dark(#2a78d6, #3987e5);
-  --sr-s5: light-dark(#e87ba4, #d55181);
-  --sr-s6: light-dark(#eda100, #c98500);
+  --column: 70rem;
+  --sr-s1: #9085e9;
+  --sr-s2: #d95926;
+  --sr-s3: #2aa9c4;
+  --sr-s4: #d55181;
+  --sr-s5: #3f78e0;
+  --sr-s6: #c98500;
   --sr-ctx: var(--text-secondary);
   --sr-grid: var(--separator);
-  --sr-band: light-dark(color-mix(in oklab, var(--sr-s1) 7%, var(--bg-page)), color-mix(in oklab, var(--sr-s1) 13%, var(--bg-page)));
-  --sr-track: light-dark(color-mix(in oklab, var(--sr-s1) 9%, var(--bg-page)), color-mix(in oklab, var(--sr-s1) 17%, var(--bg-page)));
+  --sr-band: color-mix(in oklab, var(--sr-s1) 13%, var(--bg-page));
+  --sr-track: var(--bg-chip);
   --sr-hatch: color-mix(in oklab, var(--text-secondary) 45%, var(--bg-page));
 }
-.page { padding-block-start: var(--space-6); }
-.page > section { margin-block-start: var(--space-7); }
 h2 { margin-block-end: var(--space-3); }
 .n, td, .figs dd, .meter b { font-family: var(--font-technical); font-variant-numeric: tabular-nums; }
-.meta { margin-block-start: var(--space-1); color: var(--text-secondary); font-size: var(--size-small); }
-.st::before { content: var(--g, "●"); margin-inline-end: 0.35em; color: var(--c, var(--text-secondary)); }
-.st.run { --c: var(--sr-s1); } .st.ok { --g: "✓"; --c: var(--status-success); }
-.st.stop { --g: "■"; --c: var(--status-warning); } .st.off { --g: "✕"; }
+.meta { display: block; }
+.page > header + section { margin-block-start: var(--space-7); }
+.st.run { color: var(--sr-s1); }
+.st.stop { color: var(--status-warning); }
+.st.off { color: var(--text-secondary); }
 
 /* Headline figures: type on the page, no tiles. */
 .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-4) var(--space-6); margin-block-start: var(--space-5); }
 .figs dt, .figs small, th, .sub { font-size: var(--size-small); color: var(--text-secondary); font-weight: 400; }
-.figs dd { font-size: 1.875rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
+.figs dd { color: var(--text-heading); font-size: 1.875rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .figs small { display: block; font-family: var(--font-technical); font-size: var(--size-technical); }
 
 /* Charts. One time axis; the toolbar holds the cursor time and the only two controls. */
-.charts { margin-block-start: var(--space-6) !important; }
 .bar { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--control-min); }
 .bar .n { flex: 1; font-size: var(--size-technical); }
 .bar button { min-block-size: 2.25rem; padding-block: 0; font-size: var(--size-small); }
 .chart { margin-block-start: var(--space-4); }
 .chart header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); font-size: var(--size-small); }
-.chart h3 { font-size: var(--size-small); margin-inline-end: auto; }
+.chart h3 { font-size: var(--size-small); margin-block-start: 0; margin-inline-end: auto; }
+.chart h3 + * { margin-block-start: 0; }
 .chart h3 span { font-weight: 400; color: var(--text-secondary); }
 .key { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
 .key i { inline-size: 0.75rem; block-size: 0.75rem; border-radius: 2px; background: var(--k); }
@@ -46,7 +46,7 @@ h2 { margin-block-end: var(--space-3); }
 .lane { position: relative; block-size: 1.375rem; margin-block-end: 3px; }
 .lane > b { position: absolute; inset-inline-start: 0; font-weight: 400; color: var(--text-secondary); font-size: var(--size-small); }
 .sp { position: absolute; display: none; block-size: 100%; padding-inline-start: 0.3em; white-space: nowrap; border-radius: 3px;
-  font-family: var(--font-technical); font-style: normal; color: var(--text-primary); background: light-dark(color-mix(in oklab, var(--k, var(--sr-s1)) 24%, var(--bg-page)), color-mix(in oklab, var(--k, var(--sr-s1)) 42%, var(--bg-page))); }
+  font-family: var(--font-technical); font-style: normal; color: var(--text-primary); background: color-mix(in oklab, var(--k, var(--sr-s1)) 42%, var(--bg-page)); }
 .sp.mute { color: transparent; }
 .sp.native { background: color-mix(in oklab, var(--sr-ctx) 26%, var(--bg-page)); }
 .sp.gap { background: none; color: var(--text-secondary); text-align: center; padding: 0; font-size: var(--size-small); font-family: var(--font-reading); }
@@ -55,16 +55,17 @@ h2 { margin-block-end: var(--space-3); }
 .u-cursor-x { border-inline-end: 1px solid var(--text-secondary) !important; }
 .u-cursor-pt { border-width: 2px !important; }
 
-/* Tables: rows on the page, tone on hover, no frame. */
+/* Tables: hairlines between rows, tone on hover. */
 table { inline-size: 100%; border-collapse: collapse; font-size: var(--size-small); }
-th, td { padding: var(--space-2) var(--space-3); text-align: end; vertical-align: baseline; white-space: nowrap; }
+th, td { padding: var(--space-2) var(--space-3); text-align: end; vertical-align: baseline; white-space: nowrap; border-block-end: 1px solid var(--separator); }
 th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: 0; }
 td.n { white-space: nowrap !important; }
 th.l, td.l { text-align: start; white-space: normal; font-family: var(--font-reading); }
 td { font-size: var(--size-technical); }
 td.l { font-size: var(--size-small); }
-tbody tr:hover { background: var(--sr-track); }
-tr.root td.l { font-weight: 650; }
+tbody tr:hover { background: var(--bg-code); }
+tr.root td.l { font-weight: 600; }
 tr.ctx td { color: var(--text-secondary); }
 td.l .sub { margin-inline-start: 0.5em; font-weight: 400; }
 td.share { inline-size: 22%; min-inline-size: 6rem; padding-inline-end: 0; }
@@ -77,7 +78,7 @@ abbr { text-decoration: none; cursor: help; }
 /* Machine: average as fill, peak as tick, capacity as track. */
 .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4) var(--space-6); }
 .meter { font-size: var(--size-small); }
-.meter b { font-size: var(--size-subheading); font-weight: 650; }
+.meter b { font-size: var(--size-subheading); font-weight: 600; }
 .meter i { position: relative; display: block; block-size: 0.5rem; margin-block: var(--space-1); border-radius: 2px; background: var(--sr-track); }
 .meter i::before { content: ""; position: absolute; inset: 0 auto 0 0; inline-size: var(--v); border-radius: 2px; background: var(--sr-ctx); }
 .meter i::after { content: ""; position: absolute; inset: -3px auto -3px var(--p); inline-size: 2px; background: var(--text-primary); }
@@ -95,13 +96,14 @@ summary span { font-weight: 400; color: var(--text-secondary); font-size: var(--
 .notes code { overflow-wrap: anywhere; }
 
 @media (max-width: 640px) {
-  .page { padding-inline: var(--space-4); }
   .x { display: none; }
   .figs { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
-  .figs dd { font-size: 1.5rem; }
+  .figs dd { color: var(--text-heading); font-size: 1.5rem; }
   .plot { --h: 9rem; }
   .hint, .lane > b { display: none; }
   .chart .key b { min-inline-size: 0; }
   th, td { padding-inline: var(--space-2); }
+  th:first-child, td:first-child { padding-inline-start: 0; }
+  th:last-child, td:last-child { padding-inline-end: 0; }
   td.l .sub { display: block; margin: 0; }
 }
