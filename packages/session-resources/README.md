@@ -71,8 +71,7 @@ idle stretch between scopes to a fixed width, with all cuts together at most
 half the plot. The cursor is synced across charts, dragging zooms in, and a
 button overlays the whole machine. The page compiles in the
 [internal visual style](../../skills/internal-visual-style/SKILL.md) tokens,
-components, and Atkinson Hyperlegible fonts, and follows the system's light or
-dark mode.
+components, and Atkinson Hyperlegible fonts, so it is always dark.
 
 Every command takes `--db PATH`. The default is
 `$XDG_STATE_HOME/session-resources/samples.sqlite`. `install` writes the

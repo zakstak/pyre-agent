@@ -1,173 +1,186 @@
-/* Shared components. Colors, type, and spacing come from tokens.css. Reuse what fits the content. */
+/* Shared components. Values come from tokens.css. Use only the pieces the content needs. */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg-page); color: var(--text-primary); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--font-reading); font-size: var(--size-reading); line-height: var(--leading-reading); font-synthesis: none; }
-h1, h2, h3, h4, p, ul, ol, dl, dd, pre, figure, blockquote { margin: 0; }
-h1, h2, h3, h4 { font-weight: 650; line-height: var(--leading-tight); }
-h1 { font-size: var(--size-title); letter-spacing: -0.01em; }
-h2 { font-size: var(--size-heading); }
-h3, h4 { font-size: var(--size-subheading); }
-p, li, dt, dd, h1, h2, h3, h4, a, label, summary { overflow-wrap: anywhere; }
-ul, ol { padding-inline-start: var(--space-5); }
-li + li { margin-block-start: var(--space-1); }
-a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: from-font; }
-a:hover { text-decoration-thickness: 2px; }
+html { background: var(--bg-page); scroll-behavior: smooth; scroll-padding-top: var(--space-7); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; print-color-adjust: exact; }
+body { margin: 0; color: var(--text-primary); font: 400 var(--size-reading) / var(--leading-reading) var(--font-reading); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, pre, figure { margin: 0; }
+h1, h2, h3 { color: var(--text-heading); font-weight: 600; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: var(--size-title); line-height: 1.12; letter-spacing: -0.024em; }
+h2 { font-size: var(--size-heading); line-height: 1.3; letter-spacing: -0.014em; }
+h3 { font-size: var(--size-subheading); line-height: 1.4; letter-spacing: -0.006em; }
+p { text-wrap: pretty; overflow-wrap: break-word; }
+b, strong { font-weight: 600; color: var(--text-heading); }
+a { color: inherit; text-decoration: underline 1px var(--accent); text-underline-offset: 4px; }
+a:hover { color: var(--text-heading); }
 code, kbd, samp, pre { font-family: var(--font-technical); }
-code { font-size: 0.9em; }
-pre { font-size: var(--size-technical); line-height: 1.6; white-space: pre; }
-pre code { font-size: inherit; }
-::selection { color: var(--text-primary); background: var(--pyre-selection); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:not(pre) > code { padding: 0.15em 0.4em; font-size: 0.9em; color: var(--text-heading); background: var(--bg-chip); border-radius: 5px; overflow-wrap: anywhere; }
+::selection { color: var(--text-heading); background: color-mix(in oklab, var(--accent) 40%, var(--bg-page)); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
-
-.muted { color: var(--text-secondary); }
-.small { font-size: var(--size-small); }
-.reading { max-width: var(--measure-reading); }
-.page { max-width: var(--measure-work); margin-inline: auto; padding: var(--space-6) var(--space-5) var(--space-7); }
-.stack > * + * { margin-block-start: var(--space-4); }
-.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; inset-inline-start: var(--space-3); inset-block-start: var(--space-3); z-index: 100; padding: var(--space-2) var(--space-3); color: var(--text-primary); background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); transform: translateY(-300%); }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; inset: var(--space-3) auto auto var(--space-3); z-index: 1; padding: var(--space-2) var(--space-3); color: var(--text-heading); background: var(--bg-code); border-radius: var(--radius); transform: translateY(-300%); }
 .skip-link:focus { transform: none; }
 
-/* Buttons: 44px targets, 8px corners. One primary action per view. */
-button, .button {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  min-block-size: var(--control-min); padding: var(--space-2) var(--space-4);
-  font: inherit; font-size: 1rem; font-weight: 600; line-height: var(--leading-tight); text-align: center; text-decoration: none;
-  color: var(--text-primary); background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius);
-  cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere;
+/* Page: one centred column. The section list takes the empty space on its right. Set --column wider for charts. */
+.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--column)) minmax(0, 1fr); padding: 5.5rem 0 8.75rem; }
+.page > * { grid-column: 2; min-inline-size: 0; }
+section { margin-block-start: var(--space-section); }
+p, ul, ol, .note { max-inline-size: var(--measure-reading); }
+p + p, ul + p, ol + p { margin-block-start: 1.1em; }
+h2 + * { margin-block-start: var(--space-4); }
+h3 { margin-block-start: 2.25rem; }
+h2 + h3 { margin-block-start: var(--space-5); }
+h3 + * { margin-block-start: var(--space-2); }
+.lead { margin-block-start: 1.125rem; font-size: var(--size-lead); line-height: 1.6; color: var(--text-secondary); }
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-1) 1.125rem; margin-block-start: 1.25rem; font-size: var(--size-small); color: var(--text-secondary); }
+
+/* Section list. Three sections or more. page.js marks the current one and folds the list on a narrow window. */
+.toc { grid-column: 3; grid-row: 1 / span 2; margin-inline-start: 4.5rem; font-size: 0.875rem; line-height: 1.4; }
+.toc details { position: sticky; inset-block-start: 5.5rem; max-inline-size: 13.5rem; max-block-size: calc(100vh - 7.5rem); overflow: auto; scrollbar-width: none; }
+.toc summary { display: none; }
+.toc ol { padding: 0; list-style: none; border-inline-start: 1px solid var(--separator); }
+.toc a { display: block; margin-inline-start: -1px; padding: 0.375rem 0 0.375rem 1.125rem; color: var(--text-secondary); text-decoration: none; border-inline-start: 1px solid transparent; }
+.toc a:hover { color: var(--text-heading); }
+.toc a:focus-visible { outline-offset: -2px; }
+.toc [aria-current] { color: var(--text-heading); border-color: var(--accent); }
+.toc .mark { inline-size: 0.875rem; block-size: 0.875rem; margin-inline-start: 0.375rem; vertical-align: -2px; }
+
+/* A small mark carries the meaning. Give it role="img" and an aria-label, and leave the sentence grey. */
+.mark {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E");
+  display: inline-block; flex: none; inline-size: 1rem; block-size: 1rem; color: var(--text-faint); background: currentColor; mask: var(--shape) center / contain no-repeat; print-color-adjust: exact;
 }
-button:hover, .button:hover { background: var(--pyre-subtle); }
-button[aria-pressed="true"] { background: var(--pyre-sidebar-selection); border-color: var(--pyre-accent); box-shadow: inset 0 -2px var(--pyre-accent); }
-.primary { color: var(--pyre-on-action); background: var(--pyre-action); border-color: var(--pyre-action); }
-.primary:hover { background: var(--pyre-action); filter: brightness(1.08); }
-.quiet { background: transparent; border-color: transparent; }
-.quiet:hover { background: var(--pyre-subtle); }
-button:disabled { cursor: not-allowed; color: var(--text-secondary); background: var(--bg-surface); border-color: var(--separator); filter: none; }
-
-/* Theme switch. The pressed state is visible in the track; the label stays constant. */
-.theme-toggle { gap: var(--space-3); }
-.theme-toggle::after {
-  content: ""; flex: none; inline-size: 2.25rem; block-size: 1.25rem; border: 1px solid var(--border); border-radius: 999px;
-  background: radial-gradient(circle at 0.625rem 50%, var(--text-secondary) 0 0.375rem, transparent 0.4rem) var(--bg-code);
+.mark.success {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E");
+  color: var(--status-success);
 }
-.theme-toggle[aria-pressed="true"] { background: var(--bg-raised); border-color: var(--border); box-shadow: none; }
-.theme-toggle[aria-pressed="true"]::after { border-color: var(--pyre-accent); background: radial-gradient(circle at calc(100% - 0.625rem) 50%, var(--pyre-on-accent) 0 0.375rem, transparent 0.4rem) var(--pyre-accent); }
-.theme-toggle:hover { background: var(--pyre-subtle); }
-
-/* Fields. Inputs sit on the code fill so muted placeholders keep contrast. */
-input, select, textarea { font: inherit; color: inherit; }
-input[type="search"], input[type="text"], select, textarea {
-  display: block; inline-size: 100%; min-block-size: var(--control-min); padding: var(--space-2) var(--space-3);
-  font-size: 1rem; color: var(--text-primary); background-color: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius);
+.mark.warning {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M8 2.5v6.8M8 12.4v1'/%3E%3C/svg%3E");
+  color: var(--status-warning);
 }
-textarea { min-block-size: 6rem; line-height: var(--leading-reading); resize: vertical; }
-::placeholder { color: var(--text-secondary); opacity: 1; }
-select {
-  appearance: none; padding-inline-end: 2.5rem; cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: right 1.125rem center, right 0.8125rem center; background-size: 0.3125rem 0.3125rem; background-repeat: no-repeat;
+.mark.danger {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4'/%3E%3C/svg%3E");
+  color: var(--status-danger);
 }
-input[type="checkbox"] { flex: none; inline-size: 1.125rem; block-size: 1.125rem; margin: 0; accent-color: var(--pyre-accent); }
-label { font-weight: 600; }
-.field { display: grid; gap: var(--space-1); }
-.hint { font-size: var(--size-small); font-weight: 400; color: var(--text-secondary); }
 
-/* Panels: 10px corners and decorative separators. No shadows or gradients. */
-.panel { min-width: 0; background: var(--bg-surface); border: 1px solid var(--separator); border-radius: var(--radius-panel); }
-.panel-body { padding: var(--space-4) var(--space-5); }
+/* Lists */
+ul { padding: 0; list-style: none; }
+main li { position: relative; }
+main ul > li { padding-inline-start: 1.375rem; }
+main ul > li + li { margin-block-start: 0.625rem; }
+main ul > li::before { content: ""; position: absolute; inset: 0.72em auto auto 4px; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--text-faint); }
+p + ul, p + ol, p + form { margin-block-start: 1.25rem; }
+main ul.checks > li { display: flex; gap: var(--space-3); padding: 0; }
+main ul.checks > li + li { margin-block-start: 0.875rem; }
+main ul.checks > li::before { content: none; }
+.checks .mark { margin-block-start: 0.38em; }
 
-/* Chips label metadata. Status chips always pair color with words. */
-.chip {
-  display: inline-flex; align-items: center; gap: 0.375rem; min-block-size: 1.75rem; padding: 0.125rem 0.5rem;
-  font-size: var(--size-small); font-weight: 600; line-height: var(--leading-tight); overflow-wrap: anywhere;
-  color: var(--status-neutral); background: var(--status-neutral-bg); border: 1px solid var(--separator); border-radius: var(--radius-chip);
-}
-.chip.success { color: var(--status-success); background: var(--status-success-bg); border-color: currentColor; }
-.chip.warning { color: var(--status-warning); background: var(--status-warning-bg); border-color: currentColor; }
-.chip.danger { color: var(--status-danger); background: var(--status-danger-bg); border-color: currentColor; }
-.chip.success::before, .chip.warning::before, .chip.danger::before { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: currentColor; }
+/* Steps: only when the order matters. */
+.steps { padding: 0; list-style: none; counter-reset: step; }
+.steps > li { counter-increment: step; padding: 0 0 1.625rem 2.5rem; }
+.steps > li::before { content: counter(step); position: absolute; inset: 0.1em auto auto 0; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps > li:last-child { padding-block-end: 0; }
+.steps b, .options b { display: block; }
 
-/* Notices explain a condition. The edge color repeats the meaning stated in the text. */
-.notice { padding: var(--space-3) var(--space-4); background: var(--bg-surface); border: 1px solid var(--separator); border-inline-start: 3px solid var(--text-secondary); border-radius: var(--radius); }
-.notice.warning { border-inline-start-color: var(--status-warning); }
-.notice.danger { border-inline-start-color: var(--status-danger); }
-.notice.success { border-inline-start-color: var(--status-success); }
-.notice.warning > strong:first-child { color: var(--status-warning); }
-.notice.danger > strong:first-child { color: var(--status-danger); }
+/* Options: what was considered, with the chosen one ringed. */
+.options { max-inline-size: none; }
+main ul.options > li { margin: 0; padding: 0.875rem 0 0.875rem 2.125rem; border-block-start: 1px solid var(--separator); }
+main ul.options > li:last-child { border-block-end: 1px solid var(--separator); }
+main ul.options > li::before { inset: 1.25rem auto auto 2px; inline-size: 0.9375rem; block-size: 0.9375rem; background: none; border: 1.5px solid var(--text-faint); }
+main ul.options > li.chosen::before { border: 4px solid var(--accent); }
+.options p { font-size: 1rem; color: var(--text-secondary); }
 
-/* Disclosures use one chevron everywhere. */
-summary { display: flex; align-items: center; gap: var(--space-2); min-block-size: var(--control-min); font-weight: 600; list-style: none; cursor: pointer; }
+/* A side note: one violet hairline, no box. */
+.note { margin-block-start: 1.25rem; padding-inline-start: 1.125rem; font-size: var(--size-note); line-height: 1.6; color: var(--text-secondary); border-inline-start: 1px solid var(--accent-line); }
+.note :is(b, strong) { color: var(--text-primary); }
+
+/* Code and diffs sit on one soft fill. They stick out by --bleed, so the code lines up with the prose. */
+.code, .diff { margin: var(--space-5) calc(var(--bleed) * -1) 0; background: var(--bg-code); border-radius: var(--radius-code); }
+.code + .code, .diff + .diff { margin-block-start: 1.25rem; }
+.code, .diff-rows { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--separator) transparent; }
+.code pre { min-inline-size: max-content; padding: 1.25rem var(--bleed); font-size: var(--size-technical); line-height: var(--leading-code); }
+.code code, .line code { padding: 0; font-size: var(--size-technical); line-height: var(--leading-code); color: var(--code-text); background: none; white-space: pre; overflow-wrap: normal; tab-size: 4; }
+.code .comment { color: var(--code-comment); }
+.code .keyword { color: var(--code-keyword); }
+.code .function { color: var(--code-function); }
+.code .type { color: var(--code-type); }
+.code .string { color: var(--code-string); }
+
+/* Diff rows: one line number (the old one on removed rows), the sign, the code. */
+.diff figcaption { display: flex; justify-content: space-between; gap: var(--space-4); padding: 1.125rem var(--bleed) 0; font: 400 0.8125rem / var(--leading-code) var(--font-technical); color: var(--text-secondary); overflow-wrap: anywhere; }
+.changes { white-space: nowrap; }
+.changes .added { color: var(--status-success); }
+.changes .removed { color: var(--status-danger); }
+.diff-rows > div { min-inline-size: max-content; padding: 0.375rem 0 var(--space-4); }
+.hunk { padding: var(--space-3) var(--bleed) var(--space-1); font: 400 0.8125rem / var(--leading-code) var(--font-technical); color: var(--text-secondary); }
+.line { display: grid; grid-template-columns: 2.75rem 1.25rem minmax(0, 1fr); padding-inline-end: var(--space-2); font-family: var(--font-technical); line-height: var(--leading-code); }
+.line .number { font-size: var(--size-line-number); line-height: 1.85; text-align: end; color: var(--text-faint); user-select: none; }
+.line .sign { font-size: var(--size-technical); text-align: center; user-select: none; }
+.line.added { background: var(--diff-added); }
+.line.added .sign { color: var(--status-success); }
+.line.removed { background: var(--diff-removed); }
+.line.removed .sign { color: var(--status-danger); }
+/* Markdown and other prose wraps. The tracking fits a full 80-column line without pushing its last word down. */
+.diff.prose .diff-rows > div { min-inline-size: 0; padding-block-start: var(--space-3); }
+.diff.prose .line code { white-space: pre-wrap; overflow-wrap: anywhere; letter-spacing: -0.025em; }
+
+/* Tables: hairlines between rows, nothing else. */
+.table-region { margin-block-start: var(--space-5); overflow-x: auto; }
+.table-region > table { inline-size: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.table-region :is(th, td) { padding: 0.6875rem 1.25rem 0.6875rem 0; font-weight: 400; text-align: start; vertical-align: baseline; border-block-end: 1px solid var(--separator); }
+.table-region :is(th, td):last-child { padding-inline-end: 0; }
+.table-region thead th { padding-block-start: 0; font-size: var(--size-small); color: var(--text-secondary); }
+.table-region .number { text-align: end; white-space: nowrap; }
+.table-region .added { color: var(--status-success); }
+.table-region .removed { color: var(--status-danger); }
+
+/* Forms and buttons. One primary button per page; the others are plain text. */
+.fields { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.field { display: grid; flex: 1 1 12rem; gap: var(--space-2); }
+label { font-size: var(--size-small); color: var(--text-secondary); }
+input, select, textarea { font: inherit; }
+input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea { inline-size: 100%; min-block-size: var(--control-min); padding: var(--space-2) var(--space-3); font-size: 1rem; color: var(--text-heading); background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius); }
+::placeholder { color: var(--text-faint); opacity: 1; }
+input:is([type="checkbox"], [type="radio"]) { flex: none; inline-size: 1.125rem; block-size: 1.125rem; margin: 0; accent-color: var(--accent); }
+.choice { display: flex; align-items: center; gap: 0.625rem; min-block-size: var(--control-min); font-size: var(--size-reading); color: var(--text-primary); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin-block-start: var(--space-4); }
+button, .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--control-min); padding: 0 var(--space-4); font: 600 0.9375rem / 1.2 var(--font-reading); color: var(--text-secondary); text-decoration: none; background: transparent; border: 0; border-radius: var(--radius); cursor: pointer; }
+:is(button, .button):hover { color: var(--text-heading); }
+:is(button, .button).primary { color: var(--on-accent); background: var(--accent); }
+button[aria-pressed="true"] { color: var(--text-heading); background: var(--bg-chip); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.said { font-size: var(--size-small); color: var(--text-secondary); }
+
+/* Details: for things most readers can skip. */
+summary { display: flex; align-items: center; gap: var(--space-2); min-block-size: var(--control-min); color: var(--text-secondary); list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
-summary::before {
-  content: ""; flex: none; inline-size: 0.45em; block-size: 0.45em; margin-inline: 0.2em 0.15em;
-  border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(-45deg); transition: transform 120ms ease;
+summary:hover { color: var(--text-heading); }
+summary::before { content: "›"; transition: transform 150ms; }
+details[open] > summary::before { transform: rotate(90deg); }
+
+@media (max-width: 1300px) {
+  .toc { margin-inline-start: 3.625rem; }
 }
-details[open] > summary::before { transform: rotate(45deg); }
-
-/* Technical text keeps whitespace and scrolls inside its own labeled region. */
-.code-region { max-width: 100%; overflow: auto; background: var(--bg-code); border: 1px solid var(--separator); border-radius: var(--radius); }
-.code-region pre { padding: var(--space-3) var(--space-4); }
-
-/* Tables scroll inside a labeled .table-region. Elsewhere, anywhere lets a column shrink to one letter,
-   so cells use break-word: a narrow screen widens the table and scrolls the region instead. */
-.table-region { max-width: 100%; overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--separator); border-radius: var(--radius-panel); }
-.table-region > table { inline-size: 100%; border-collapse: collapse; font-size: var(--size-small); }
-.table-region > table :is(th, td) { padding: var(--space-2) var(--space-3); text-align: start; vertical-align: top; border-block-end: 1px solid var(--separator); }
-.table-region > table :is(th, td), .table-region > table :is(th, td) * { overflow-wrap: break-word; }
-.table-region > table thead th { background: var(--bg-raised); }
-.table-region > table tbody tr:last-child > * { border-block-end: 0; }
-.table-region > table code { font-size: var(--size-technical); }
-
-/* Decisions: one question, its options, and the outcome in one reading column. Options stack because they
-   differ in length; compare them in a .table. The chosen option has a Chosen chip and an accent edge. */
-.decision { max-width: var(--measure-reading); }
-.decision > * + * { margin-block-start: var(--space-4); }
-.option > * + * { margin-block-start: var(--space-3); }
-.option.chosen { border-color: var(--pyre-accent); border-inline-start-width: 3px; }
-.tradeoffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3) var(--space-5); }
-.tradeoffs ul { margin-block-start: var(--space-1); }
-
-/* Diffs: unified rows with old and new line numbers. The +/- marker carries the meaning; tints and edges repeat it. */
-.diff-scroll { max-width: 100%; overflow-x: auto; background: var(--bg-code); }
-.diff { inline-size: 100%; border-collapse: collapse; font-family: var(--font-technical); font-size: var(--size-technical); line-height: 1.5rem; }
-.diff thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.diff td { padding: 0; vertical-align: top; }
-.diff .line-number { inline-size: 1%; min-inline-size: 3.25em; padding: 0 var(--space-2); text-align: end; white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; user-select: none; }
-.diff .source { padding: 0 var(--space-5) 0 var(--space-2); }
-.diff .source code { display: block; min-block-size: 1.5rem; font-size: inherit; white-space: pre; tab-size: 4; }
-.diff tr.addition > td { background: var(--pyre-diff-addition); }
-.diff tr.deletion > td { background: var(--pyre-diff-deletion); }
-.diff tr.addition > td:first-child { box-shadow: inset 3px 0 var(--pyre-success); }
-.diff tr.deletion > td:first-child { box-shadow: inset 3px 0 var(--pyre-error); }
-.diff tr.addition .line-number, .diff tr.deletion .line-number { color: var(--text-primary); }
-.diff tr.hunk > td { color: var(--pyre-accent); background: var(--pyre-subtle); }
-.diff tr.meta > td { color: var(--text-secondary); }
-
-/* App bar: title on the left, global controls on the right. */
-.topbar {
-  position: sticky; inset-block-start: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);
-  min-block-size: 3.5rem; padding: var(--space-2) var(--space-5); background: var(--bg-page); border-block-end: 1px solid var(--separator);
+/* Too narrow for the section list beside the text: it folds up under the lead. */
+@media (max-width: 1160px) {
+  .page { display: block; max-inline-size: calc(var(--column) + 2.5rem); margin-inline: auto; padding: var(--space-6) 1.25rem 6rem; }
+  .toc { margin: 1.75rem 0 0; font-size: 0.96875rem; }
+  .toc details { position: static; max-inline-size: none; max-block-size: none; }
+  .toc summary { display: flex; }
+  .toc ol { border: 0; }
+  .toc a { margin: 0; padding: 0.5625rem 0; border: 0; }
+  section { margin-block-start: 3.75rem; }
 }
-.topbar-title { flex: 1 1 12rem; min-width: 0; font-weight: 650; }
-.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
-
-@media (max-width: 47.99rem) {
-  .topbar { position: static; padding-inline: var(--space-4); }
-  /* Phones keep the switch and its accessible name, and drop the visible label to fit one row. */
-  .theme-toggle { padding-inline: var(--space-3); }
-  .theme-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .page { padding: var(--space-5) var(--space-4) var(--space-6); }
-  .panel-body { padding: var(--space-3) var(--space-4); }
-}
-@media (max-width: 23.75rem) {
-  .topbar, .page { padding-inline: clamp(0.375rem, calc(100vw - 10em), 1rem); }
-  .panel-body { padding-inline: clamp(0.375rem, calc(100vw - 10em), 1rem); }
+@media (max-width: 600px) {
+  section { margin-block-start: var(--space-section); }
+  .code, .diff { border-radius: 0; }
+  .line { grid-template-columns: 2.375rem 1.25rem minmax(0, 1fr); }
+  .table-region :is(th, td) { padding-inline-end: var(--space-3); }
+  /* .stacked turns each row into its heading over its cells. data-label names a cell that needs it. */
+  .stacked > table, .stacked tbody { display: block; }
+  .stacked thead { display: none; }
+  .stacked tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 1.25rem; padding: 0.875rem 0; border-block-end: 1px solid var(--separator); }
+  .stacked :is(th, td) { padding: 0; border: 0; text-align: start; }
+  .stacked tbody th { grid-column: 1 / -1; margin-block-end: var(--space-1); color: var(--text-heading); }
+  .stacked td[data-label]::before { content: attr(data-label) " "; margin-inline-end: 0.375rem; font-size: 0.9em; color: var(--text-secondary); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-@media print {
-  :root, :root[data-theme] { color-scheme: light !important; }
-  .topbar { position: static; }
-  .theme-toggle, .skip-link { display: none; }
-}

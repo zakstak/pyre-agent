@@ -5,7 +5,7 @@ description:
   in CPU, memory, or GPU memory, for a machine baseline, or to install, check,
   or remove the session resource sampler on Linux."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Session resources
@@ -113,16 +113,16 @@ A scope created before the sampler started still reports its full CPU, because
 the counter starts with the scope. Its memory averages cover only the sampled
 part, which the report shows as "sampled from".
 
-The HTML page needs no network access and follows the system's light or dark
-mode. It leads with headline figures, then interactive charts of CPU, memory,
-and GPU memory for the thread and each delegated child on one time axis. Idle
-stretches between scopes are cut short, turns and subagents are bands, and
-stretches a scope was alive but unsampled are hatched. A kernel memory peak that
-no sample caught is marked. Hover reads every series, dragging zooms in, and the
-Machine button overlays the whole machine. Tables list the task tree and turns,
-then machine meters and a busy-CPU split. Sampler overhead and method notes sit
-in closed sections at the end. Open it locally, or attach it as an artifact when
-the user asks for one.
+The HTML page needs no network access and is always dark. It leads with headline
+figures, then interactive charts of CPU, memory, and GPU memory for the thread
+and each delegated child on one time axis. Idle stretches between scopes are cut
+short, turns and subagents are bands, and stretches a scope was alive but
+unsampled are hatched. A kernel memory peak that no sample caught is marked.
+Hover reads every series, dragging zooms in, and the **Show the whole machine**
+button overlays the rest. Tables list the task tree and turns, then machine
+meters and a busy-CPU split. Sampler overhead and method notes sit in closed
+sections at the end. Open it locally, or attach it as an artifact when the user
+asks for one.
 
 ## Check the sampler
 

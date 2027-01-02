@@ -3,555 +3,482 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Internal visual reference</title>
-    <script src="./theme.js"></script>
+    <meta name="color-scheme" content="dark" />
+    <title>The internal style, written in itself</title>
     <link rel="stylesheet" href="./style.css" />
+    <script src="./page.js" defer></script>
     <style>
-      /* Specimen layout only. Shared styles live in style.css. */
-      .specimen > * + * {
-        margin-block-start: var(--space-7);
-      }
-      .specimen section > * + * {
-        margin-block-start: var(--space-4);
-      }
-      .lead {
-        max-width: var(--measure-reading);
-      }
-      .swatches {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-        gap: var(--space-3);
-        padding: 0;
-        list-style: none;
-      }
-      .swatches li {
-        display: grid;
-        grid-template-columns: 2.5rem minmax(0, 1fr);
-        gap: 0 var(--space-3);
-        align-items: center;
-        margin: 0;
-      }
-      .swatch-chip {
-        grid-row: span 2;
-        block-size: 2.5rem;
-        border: 1px solid var(--separator);
-        border-radius: var(--radius);
-      }
-      .swatch-name {
-        font-size: var(--size-small);
-        font-weight: 600;
-      }
-      .swatches code {
-        font-size: var(--size-technical);
-        color: var(--text-secondary);
-        overflow-wrap: anywhere;
-      }
-      .type-scale {
-        display: grid;
-        gap: var(--space-4);
-      }
-      .type-row {
-        display: grid;
-        grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-        gap: var(--space-1) var(--space-4);
-        align-items: baseline;
-      }
-      .type-row > span:first-child {
-        font-size: var(--size-small);
-        color: var(--text-secondary);
-      }
-      .controls-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-        gap: var(--space-4);
-        align-items: end;
-      }
-      .check {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        min-block-size: var(--control-min);
-      }
-      .statuses {
-        padding: 0;
-        list-style: none;
-      }
-      .statuses li {
-        margin: 0;
-      }
-      .diff-sample {
-        overflow: clip;
-      }
-      .diff-sample .diff-scroll {
-        border-radius: 0 0 var(--radius-panel) var(--radius-panel);
-      }
-      .diff-sample > p {
-        padding: var(--space-3) var(--space-4);
-        font-family: var(--font-technical);
-        font-size: var(--size-technical);
-        font-weight: 600;
-        background: var(--bg-raised);
-        border-block-end: 1px solid var(--separator);
-      }
-      .specimen-footer {
-        padding-block-start: 0;
-      }
-      .specimen-footer > * + * {
-        margin-block-start: var(--space-1);
-      }
-      @media (max-width: 30rem) {
-        .type-row {
-          grid-template-columns: minmax(0, 1fr);
-        }
+      /* This page only: the color samples in the last table. */
+      .sample {
+        display: inline-block;
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
+        margin-inline-end: 0.625rem;
+        border-radius: 50%;
+        background: var(--sample);
       }
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="topbar">
-      <p class="topbar-title">Internal visual reference</p>
-      <div class="topbar-actions">
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          type="button"
-          aria-pressed="false"
-          hidden
-        >
-          <span class="theme-label">Dark mode</span>
-        </button>
-      </div>
-    </header>
-    <main id="content" class="page specimen" tabindex="-1">
-      <header class="stack">
-        <h1>Internal visual reference</h1>
+    <a class="skip-link" href="#content">Skip to the text</a>
+    <div class="page">
+      <header>
+        <h1>One dark column with almost no color</h1>
         <p class="lead">
-          Tokens and components for internal tools, review pages, and reports. A
-          product's own design system takes precedence.
+          This is the internal style, written in itself. Copy the markup from
+          here and take only the pieces your page needs.
         </p>
       </header>
 
-      <section aria-labelledby="decisions">
-        <h2 id="decisions">Decisions</h2>
-        <p class="reading">
-          Atkinson Hyperlegible Next is the reading font. Atkinson Hyperlegible
-          Mono is the technical font. The palette is calm charcoal and violet
-          layers with lavender focus and dusty pink primary actions. Light and
-          dark modes follow the system until the reader picks one.
-        </p>
-        <ul class="reading">
-          <li>
-            Content sets the layout. Use a sidebar or columns only when the
-            content has that shape.
-          </li>
-          <li>
-            One primary action per view. Everything else is a default or quiet
-            button.
-          </li>
-          <li>Status color always comes with words.</li>
-        </ul>
-      </section>
+      <nav class="toc" aria-label="Sections">
+        <details open>
+          <summary>On this page</summary>
+          <ol>
+            <li>
+              <a href="#headings">A heading says what the section found</a>
+            </li>
+            <li>
+              <a href="#color">Color goes on the mark, not the sentence</a>
+            </li>
+            <li><a href="#code">Code lines up with the text above it</a></li>
+            <li><a href="#diffs">Each diff row has one line number</a></li>
+            <li>
+              <a href="#scroll"
+                >Long code still scrolls sideways on a
+                <span style="white-space: nowrap"
+                  >phone<span
+                    class="mark warning"
+                    role="img"
+                    aria-label="Needs care"
+                  ></span></span
+              ></a>
+            </li>
+            <li>
+              <a href="#tables">Tables keep only the lines between rows</a>
+            </li>
+            <li>
+              <a href="#decisions">A decision shows what each choice costs</a>
+            </li>
+            <li><a href="#steps">Numbers mean the order matters</a></li>
+            <li><a href="#forms">Only one button is violet</a></li>
+          </ol>
+        </details>
+      </nav>
 
-      <section aria-labelledby="color">
-        <h2 id="color">Color roles</h2>
-        <p class="reading">
-          Use roles, not hex values. Each role switches with the mode.
-        </p>
-        <ul class="swatches">
-          <li>
-            <span class="swatch-chip" style="background: var(--bg-page)"></span
-            ><span class="swatch-name">Page</span><code>--bg-page</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--bg-surface)"
-            ></span
-            ><span class="swatch-name">Surface</span><code>--bg-surface</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--bg-raised)"
-            ></span
-            ><span class="swatch-name">Raised</span><code>--bg-raised</code>
-          </li>
-          <li>
-            <span class="swatch-chip" style="background: var(--bg-code)"></span
-            ><span class="swatch-name">Code and inputs</span
-            ><code>--bg-code</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--text-primary)"
-            ></span
-            ><span class="swatch-name">Primary text</span
-            ><code>--text-primary</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--text-secondary)"
-            ></span
-            ><span class="swatch-name">Secondary text</span
-            ><code>--text-secondary</code>
-          </li>
-          <li>
-            <span class="swatch-chip" style="background: var(--link)"></span
-            ><span class="swatch-name">Accent, links, focus</span
-            ><code>--pyre-accent</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--pyre-action)"
-            ></span
-            ><span class="swatch-name">Primary action</span
-            ><code>--pyre-action</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--status-success)"
-            ></span
-            ><span class="swatch-name">Success</span
-            ><code>--status-success</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--status-warning)"
-            ></span
-            ><span class="swatch-name">Warning</span
-            ><code>--status-warning</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--status-danger)"
-            ></span
-            ><span class="swatch-name">Danger</span><code>--status-danger</code>
-          </li>
-          <li>
-            <span
-              class="swatch-chip"
-              style="background: var(--separator)"
-            ></span
-            ><span class="swatch-name">Separator</span><code>--separator</code>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="type">
-        <h2 id="type">Type scale</h2>
-        <div class="panel panel-body type-scale">
-          <p class="type-row">
-            <span>Title · 26/650</span
-            ><span
-              style="
-                font-size: var(--size-title);
-                font-weight: 650;
-                line-height: var(--leading-tight);
-              "
-              >Review the export path</span
-            >
+      <main id="content" tabindex="-1">
+        <section id="headings">
+          <h2>A heading says what the section found</h2>
+          <p>
+            Someone who reads only the headings should come away knowing what
+            happened. If a heading would fit on any other page, it isn’t
+            finished.
           </p>
-          <p class="type-row">
-            <span>Heading · 20/650</span
-            ><span
-              style="
-                font-size: var(--size-heading);
-                font-weight: 650;
-                line-height: var(--leading-tight);
-              "
-              >Core logic</span
-            >
-          </p>
-          <p class="type-row">
-            <span>Body · 17/1.55</span
-            ><span
-              >A reader needs room to tell each line apart. Character check: I l
-              1, O 0, rn m.</span
-            >
-          </p>
-          <p class="type-row">
-            <span>Small · 15</span
-            ><span class="small">Labels, metadata, and secondary notes.</span>
-          </p>
-          <p class="type-row">
-            <span>Technical · 14</span
-            ><code style="font-size: var(--size-technical)"
-              >report export --format html</code
-            >
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="controls">
-        <h2 id="controls">Controls</h2>
-        <div class="panel panel-body stack">
-          <div class="cluster">
-            <button class="primary" type="button">Export report</button>
-            <button type="button">Preview</button>
-            <button class="quiet" type="button">Collapse all</button>
-            <button type="button" disabled>Unavailable</button>
-          </div>
-          <div class="controls-grid">
-            <label class="field"
-              >Find rows
-              <input type="search" placeholder="Filter by name or status"
-            /></label>
-            <label class="field"
-              >Show
-              <select>
-                <option>All rows</option>
-                <option>Failed only</option>
-              </select></label
-            >
-            <label class="check"
-              ><input type="checkbox" checked /> Include archived rows</label
-            >
-          </div>
-          <label class="field"
-            >Notes
-            <textarea rows="3" placeholder="Questions or follow-up"></textarea>
-          </label>
-        </div>
-      </section>
-
-      <section aria-labelledby="status">
-        <h2 id="status">Status</h2>
-        <ul class="cluster statuses" aria-label="Example statuses">
-          <li class="chip success">Passed: row export</li>
-          <li class="chip warning">Warning: phone check pending</li>
-          <li class="chip danger">Failed: filename check</li>
-          <li class="chip">Pending: design sign-off</li>
-        </ul>
-        <p class="notice warning reading">
-          <strong>Phone check pending.</strong> The export has not been opened
-          at 320 pixels wide. Check it before release.
-        </p>
-      </section>
-
-      <section aria-labelledby="technical">
-        <h2 id="technical">Technical text</h2>
-        <p class="reading">
-          Wide code scrolls inside its own keyboard-focusable region, so the
-          page never scrolls sideways.
-        </p>
-        <div
-          class="code-region"
-          role="region"
-          aria-label="Example report command"
-          tabindex="0"
-        >
-          <pre><code>report export --format html --include selected-rows --output ./artifacts/release-review.html
-result: 42 selected rows exported; filename check failed</code></pre>
-        </div>
-        <div class="panel diff-sample">
-          <p>src/export.ts</p>
           <div
-            class="diff-scroll"
-            role="region"
-            aria-label="Example diff"
+            class="table-region"
             tabindex="0"
+            role="region"
+            aria-label="Headings before and after"
           >
-            <table class="diff">
+            <table>
               <thead>
                 <tr>
-                  <th scope="col">Old line</th>
-                  <th scope="col">New line</th>
-                  <th scope="col">Code</th>
+                  <th scope="col">A label</th>
+                  <th scope="col">What it should say</th>
                 </tr>
               </thead>
               <tbody>
-                <tr class="hunk">
-                  <td class="line-number"></td>
-                  <td class="line-number"></td>
-                  <td class="source">
-                    <code
-                      >@@ -12,3 +12,3 @@ export function exportRows(rows)
-                      {</code
-                    >
-                  </td>
+                <tr>
+                  <td>Findings</td>
+                  <td>Uploads fail when the phone sleeps</td>
                 </tr>
-                <tr class="context">
-                  <td class="line-number">12</td>
-                  <td class="line-number">12</td>
-                  <td class="source">
-                    <code> const selected = rows.filter(isSelected);</code>
-                  </td>
+                <tr>
+                  <td>Risks</td>
+                  <td>A renamed file would break session reports</td>
                 </tr>
-                <tr class="deletion">
-                  <td class="line-number">13</td>
-                  <td class="line-number"></td>
-                  <td class="source">
-                    <code>- return write(selected, "report.html");</code>
-                  </td>
+                <tr>
+                  <td>Test coverage</td>
+                  <td>Only the merge rule has a test</td>
                 </tr>
-                <tr class="addition">
-                  <td class="line-number"></td>
-                  <td class="line-number">13</td>
-                  <td class="source">
-                    <code
-                      >+ return write(selected, reportName(new Date()));</code
-                    >
-                  </td>
-                </tr>
-                <tr class="context">
-                  <td class="line-number">14</td>
-                  <td class="line-number">14</td>
-                  <td class="source"><code> }</code></td>
+                <tr>
+                  <td>Next steps</td>
+                  <td>Two things are yours to decide</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="tables">
-        <h2 id="tables">Tables</h2>
-        <p class="reading">
-          Columns size to their content. On a narrow screen the table scrolls
-          inside its region, and no label or link splits mid-word.
-        </p>
-        <div
-          class="table-region"
-          role="region"
-          aria-label="Example decision summary"
-          tabindex="0"
-        >
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Decision</th>
-                <th scope="col">Status</th>
-                <th scope="col">Choice</th>
-                <th scope="col">Needed by</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">
-                  <a href="#export-format">1. Export format</a>
-                </th>
-                <td><span class="chip success">Decided</span></td>
-                <td>One HTML file with embedded fonts</td>
-                <td>Step 2</td>
-              </tr>
-              <tr>
-                <th scope="row">2. Filename authority</th>
-                <td><span class="chip warning">Open</span></td>
-                <td>Waiting on the storage review</td>
-                <td>Step 3</td>
-              </tr>
-              <tr>
-                <th scope="row">3. Retention</th>
-                <td><span class="chip">Deferred</span></td>
-                <td>Keep exports in <code>./artifacts</code> until release</td>
-                <td>Step 5</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section aria-labelledby="decision-record">
-        <h2 id="decision-record">Decision record</h2>
-        <article class="decision" aria-labelledby="export-format">
-          <div class="cluster">
-            <h3 id="export-format">1. Export format</h3>
-            <span class="chip success">Decided</span>
-            <span class="chip">Needed by step 2</span>
-          </div>
+          <h3>Size and space do the sorting</h3>
           <p>
-            This decides whether a report opens offline from one file or needs a
-            folder beside it.
+            There’s one title, then section headings, then smaller ones like
+            this. Sections are separated by space, so they don’t need a line, a
+            box, or a number.
           </p>
-          <div class="panel panel-body option chosen">
-            <div class="cluster">
-              <h4>A. One HTML file with embedded fonts</h4>
-              <span class="chip">Chosen</span>
-              <span class="chip">Recommended</span>
-            </div>
-            <p>
-              The export inlines styles and fonts, so the reader can open or
-              attach a single file.
-            </p>
-            <div class="tradeoffs">
-              <div>
-                <p><strong>Pros</strong></p>
-                <ul>
-                  <li>Opens offline from one file.</li>
-                  <li>Nothing to lose when the file moves.</li>
-                </ul>
-              </div>
-              <div>
-                <p><strong>Cons</strong></p>
-                <ul>
-                  <li>Each file carries about 225 KB of fonts.</li>
-                </ul>
-              </div>
-            </div>
-            <p>
-              <strong>Long term.</strong> Easy to change later, because only the
-              writer knows the layout.
-            </p>
-          </div>
-          <details class="panel panel-body option">
-            <summary>B. HTML with a sibling assets folder</summary>
-            <p>
-              Smaller files, but the report breaks when someone moves the HTML
-              without its folder.
-            </p>
-          </details>
+        </section>
+
+        <section id="color">
+          <h2>Color goes on the mark, not the sentence</h2>
           <p>
-            <strong>Decided: A.</strong> Attached reports must open without
-            their folder.
+            Most pages need two or three colored things in total. The rest is
+            grey, so the one that needs attention is easy to find.
           </p>
-        </article>
-      </section>
+          <ul class="checks">
+            <li>
+              <span class="mark success" role="img" aria-label="Good"></span>
+              <div>Blue means it works, or it was added.</div>
+            </li>
+            <li>
+              <span class="mark danger" role="img" aria-label="Failed"></span>
+              <div>Pink-red means it failed, or it was removed.</div>
+            </li>
+            <li>
+              <span
+                class="mark warning"
+                role="img"
+                aria-label="Needs care"
+              ></span>
+              <div>Amber means it works but something about it needs care.</div>
+            </li>
+            <li>
+              <span class="mark" role="img" aria-label="Not checked"></span>
+              <div>Grey means nobody checked, or it doesn’t matter here.</div>
+            </li>
+          </ul>
+          <aside class="note">
+            Violet has no meaning of its own. It marks links, the section you’re
+            in, the option that was picked, and the main button.
+          </aside>
+        </section>
 
-      <section aria-labelledby="disclosure">
-        <h2 id="disclosure">Disclosure</h2>
-        <details class="panel panel-body">
-          <summary>Acceptance checks</summary>
-          <p class="reading">
-            Readers can identify the current result, reach every control by
-            keyboard, and read the exported content without clipped text.
+        <section id="code">
+          <h2>Code lines up with the text above it</h2>
+          <p>
+            The fill sticks out past the column and the code inside it doesn’t,
+            so your eye keeps the same left edge. These lines build this style
+            into session reports.
           </p>
-        </details>
-      </section>
+          <!-- prettier-ignore -->
+          <div class="code" tabindex="0" role="region" aria-label="Rust: files built into session reports"><pre><code><span class="keyword">const</span> TOKENS_CSS: &amp;str = <span class="function">include_str!</span>(<span class="string">"../../../skills/internal-visual-style/assets/tokens.css"</span>);
+<span class="keyword">const</span> COMPONENTS_CSS: &amp;str = <span class="function">include_str!</span>(<span class="string">"../../../skills/internal-visual-style/assets/components.css"</span>);
+<span class="keyword">const</span> FONT_READING: &amp;[u8] =
+    <span class="function">include_bytes!</span>(<span class="string">"../../../skills/internal-visual-style/assets/fonts/atkinson-hyperlegible-next.ttf"</span>);
+<span class="keyword">const</span> FONT_TECHNICAL: &amp;[u8] =
+    <span class="function">include_bytes!</span>(<span class="string">"../../../skills/internal-visual-style/assets/fonts/atkinson-hyperlegible-mono.ttf"</span>);</code></pre></div>
+          <p style="margin-block-start: var(--space-5)">
+            Names inside a sentence, like <code>tokens.css</code>, get a small
+            grey fill and nothing else.
+          </p>
+        </section>
 
-      <section aria-labelledby="reading">
-        <h2 id="reading">Reading</h2>
-        <p class="reading">
-          Short paragraphs keep the current idea visible. Prose stays near 68
-          characters wide; code and comparison areas may run wider. A font
-          choice does not guarantee a reading outcome, so keep zoom, text
-          spacing, and system accessibility settings available.
-        </p>
-        <p>
-          <a href="../references/BRAND.md"
-            >Read the maintained visual reference</a
+        <section id="diffs">
+          <h2>Each diff row has one line number</h2>
+          <p>
+            Removed rows show the old number and every other row shows the new
+            one. The sign carries the meaning, so the tint can stay faint.
+          </p>
+          <figure class="diff">
+            <figcaption>
+              tests/test_skill_package.py
+              <span class="changes"><span class="added">+9</span> </span>
+            </figcaption>
+            <!-- prettier-ignore -->
+            <div class="diff-rows" tabindex="0" role="region" aria-label="Changes to the skill package test"><div>
+<div class="hunk">class SkillPackageTests(unittest.TestCase):</div>
+<div class="line"><span class="number">25</span><span class="sign"></span><code>    def test_source_package_is_complete(self):</code></div>
+<div class="line"><span class="number">26</span><span class="sign"></span><code>        self.assertEqual(package_errors(ROOT), [])</code></div>
+<div class="line"><span class="number">27</span><span class="sign"></span><code></code></div>
+<div class="line added"><span class="number">28</span><span class="sign">+</span><code>    def test_unattended_delivery_is_opt_in_and_stands_alone(self):</code></div>
+<div class="line added"><span class="number">29</span><span class="sign">+</span><code>        skill = self.root / "skills/deliver-yolo-pr"</code></div>
+<div class="line added"><span class="number">30</span><span class="sign">+</span><code>        shutil.copytree(ROOT / "skills/deliver-yolo-pr", skill)</code></div>
+<div class="line added"><span class="number">31</span><span class="sign">+</span><code>        self.assertEqual(package_errors(self.root), [])</code></div>
+<div class="line added"><span class="number">32</span><span class="sign">+</span><code>        frontmatter = (skill / "SKILL.md").read_text().split("---", 2)[1]</code></div>
+<div class="line added"><span class="number">33</span><span class="sign">+</span><code>        self.assertIn("disable-model-invocation: true", frontmatter.splitlines())</code></div>
+<div class="line added"><span class="number">34</span><span class="sign">+</span><code>        policy = (skill / "agents/openai.yaml").read_text()</code></div>
+<div class="line added"><span class="number">35</span><span class="sign">+</span><code>        self.assertIn("  allow_implicit_invocation: false", policy.splitlines())</code></div>
+<div class="line added"><span class="number">36</span><span class="sign">+</span><code></code></div>
+<div class="line"><span class="number">37</span><span class="sign"></span><code>    def test_reference_cycle_is_valid_but_missing_companion_is_rejected(self):</code></div>
+<div class="line"><span class="number">38</span><span class="sign"></span><code>        self.write("skills/first/SKILL.md", "[second](../second/SKILL.md)")</code></div>
+<div class="line"><span class="number">39</span><span class="sign"></span><code>        second = self.write("skills/second/SKILL.md", "[first](../first/SKILL.md)")</code></div>
+</div></div>
+          </figure>
+          <h3>Markdown wraps instead of scrolling</h3>
+          <p>
+            Prose in a diff is there to be read, so add <code>.prose</code> and
+            the lines wrap like any other text.
+          </p>
+          <figure class="diff prose">
+            <figcaption>
+              skills/technical-writing/SKILL.md
+              <span class="changes"
+                ><span class="added">+3</span>
+                <span class="removed">−8</span></span
+              >
+            </figcaption>
+            <!-- prettier-ignore -->
+            <div class="diff-rows" tabindex="0" role="region" aria-label="Changes to the writing skill"><div>
+<div class="line"><span class="number">174</span><span class="sign"></span><code>- Apply the [unslop skill](../unslop/SKILL.md) to every doc this skill touches.</code></div>
+<div class="line"><span class="number">175</span><span class="sign"></span><code>  That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging,</code></div>
+<div class="line"><span class="number">176</span><span class="sign"></span><code>  formatting tells, and the word-choice rules cited above by number.</code></div>
+<div class="line removed"><span class="number">178</span><span class="sign">−</span><code>- PR descriptions and commit messages are writing too. Every layer except</code></div>
+<div class="line removed"><span class="number">179</span><span class="sign">−</span><code>  Diátaxis applies to them. A PR body is a briefing that a reviewer can read in</code></div>
+<div class="line removed"><span class="number">180</span><span class="sign">−</span><code>  under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link</code></div>
+<div class="line removed"><span class="number">181</span><span class="sign">−</span><code>  them.</code></div>
+<div class="line"><span class="number">177</span><span class="sign"></span><code>- Product UI strings are not documentation. Use your product's copy guidelines</code></div>
+<div class="line"><span class="number">178</span><span class="sign"></span><code>  for those.</code></div>
+<div class="line"><span class="number">179</span><span class="sign"></span><code>- Use the snippet format's required indentation and the repository's established</code></div>
+</div></div>
+          </figure>
+        </section>
+
+        <section id="scroll">
+          <h2>Long code still scrolls sideways on a phone</h2>
+          <p>
+            A phone fits about 40 characters. Source code keeps its line breaks,
+            so the block scrolls and the page doesn’t. If a long line is the
+            point, say what it does in the text too.
+          </p>
+        </section>
+
+        <section id="tables">
+          <h2>Tables keep only the lines between rows</h2>
+          <p>
+            Use one when people will compare rows. On a phone, a table with long
+            cells can add <code>.stacked</code> to put each row’s name above its
+            values.
+          </p>
+          <div
+            class="table-region stacked"
+            tabindex="0"
+            role="region"
+            aria-label="Files in this style"
           >
-        </p>
-      </section>
-    </main>
-    <footer class="page specimen-footer small muted">
-      <p id="font-status" role="status">
-        Reading font: checking. The system fallback is available.
-      </p>
-      <p id="technical-font-status" role="status">
-        Technical font: checking. The system fallback is available.
-      </p>
-      <noscript
-        ><p>
-          JavaScript is off. The theme follows the system preference, and font
-          loading is unchecked.
-        </p></noscript
-      >
-    </footer>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">File</th>
+                  <th scope="col">What it holds</th>
+                  <th scope="col" class="number">Needed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">tokens.css</th>
+                  <td>Colors, type sizes and spacing</td>
+                  <td class="number">Always</td>
+                </tr>
+                <tr>
+                  <th scope="row">components.css</th>
+                  <td>Everything you see on this page</td>
+                  <td class="number">Always</td>
+                </tr>
+                <tr>
+                  <th scope="row">fonts.css</th>
+                  <td>The two Atkinson fonts</td>
+                  <td class="number">Always</td>
+                </tr>
+                <tr>
+                  <th scope="row">page.js</th>
+                  <td>Marks where you are in the section list</td>
+                  <td class="number">With a list</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="decisions">
+          <h2>A decision shows what each choice costs</h2>
+          <h3>Should the style keep a light mode?</h3>
+          <p>Every color had to be picked twice to keep it.</p>
+          <ul class="options">
+            <li class="chosen">
+              <b>Remove it <span class="sr-only">(chosen)</span></b>
+              <p>
+                Half as many colors. Bringing it back would mean choosing them
+                all again.
+              </p>
+            </li>
+            <li>
+              <b>Leave it alone</b>
+              <p>
+                Nothing breaks, but every new piece has to work in a mode nobody
+                looks at.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section id="steps">
+          <h2>Numbers mean the order matters</h2>
+          <p>If the steps could happen in any order, use a plain list.</p>
+          <ol class="steps">
+            <li>
+              <b>Write the page without any color</b>It should already make
+              sense in grey.
+            </li>
+            <li>
+              <b>Mark the one or two things that went wrong</b>If you’ve marked
+              five, the page needs fewer words, not more marks.
+            </li>
+            <li>
+              <b>Look at it on a wide screen and on a phone</b>A passing check
+              can’t tell you that it looks right.
+            </li>
+          </ol>
+        </section>
+
+        <section id="forms">
+          <h2>Only one button is violet</h2>
+          <p>
+            It’s the thing most people came to do. Every other button is plain
+            text.
+          </p>
+          <form id="sample-form">
+            <div class="fields">
+              <div class="field">
+                <label for="model">Voice model</label>
+                <select id="model" name="model">
+                  <option>Small, fast</option>
+                  <option>Large, more accurate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="name">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  value="Kitchen tablet"
+                />
+              </div>
+            </div>
+            <label class="choice"
+              ><input type="checkbox" name="offline" checked /> Keep working
+              without a network</label
+            >
+            <div class="actions">
+              <button class="primary" type="submit">Save</button>
+              <button type="reset">Undo changes</button>
+              <span class="said" role="status" id="said"></span>
+            </div>
+          </form>
+        </section>
+
+        <details style="margin-block-start: var(--space-section)">
+          <summary>Every color and where it goes</summary>
+          <div
+            class="table-region"
+            tabindex="0"
+            role="region"
+            aria-label="Colors"
+          >
+            <table>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="sample" style="--sample: var(--bg-page)"></span
+                    ><code>--bg-page</code>
+                  </td>
+                  <td>Page</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="sample" style="--sample: var(--bg-code)"></span
+                    ><code>--bg-code</code>
+                  </td>
+                  <td>Code, diffs and form fields</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--text-heading)"
+                    ></span
+                    ><code>--text-heading</code>
+                  </td>
+                  <td>Headings and bold text</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--text-primary)"
+                    ></span
+                    ><code>--text-primary</code>
+                  </td>
+                  <td>Sentences</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--text-secondary)"
+                    ></span
+                    ><code>--text-secondary</code>
+                  </td>
+                  <td>Lead, notes, captions, quiet buttons</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--text-faint)"
+                    ></span
+                    ><code>--text-faint</code>
+                  </td>
+                  <td>Line numbers, comments, bullets</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="sample" style="--sample: var(--accent)"></span
+                    ><code>--accent</code>
+                  </td>
+                  <td>Links, current section, chosen option, main button</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--status-success)"
+                    ></span
+                    ><code>--status-success</code>
+                  </td>
+                  <td>Works, added</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--status-warning)"
+                    ></span
+                    ><code>--status-warning</code>
+                  </td>
+                  <td>Needs care</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span
+                      class="sample"
+                      style="--sample: var(--status-danger)"
+                    ></span
+                    ><code>--status-danger</code>
+                  </td>
+                  <td>Failed, removed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </main>
+    </div>
+    <script>
+      const form = document.querySelector("#sample-form");
+      const said = document.querySelector("#said");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        said.textContent = "Saved, but only on this page.";
+      });
+      form.addEventListener("reset", () => {
+        said.textContent = "Back to how it was.";
+      });
+    </script>
   </body>
 </html>
